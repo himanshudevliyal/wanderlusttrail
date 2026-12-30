@@ -9,7 +9,7 @@ Keep the same file name and roughly the same shape, export as WebP at quality 70
 | Files | Shape | Width |
 |---|---|---|
 | `hero-lake`, `cta-alps` | 3:2 landscape, subject low and centred | 2000 px |
-| `hero-lake-m`, `cta-alps-m` | 2:3 portrait, for phones | 900 px |
+| `cta-alps-m` | 2:3 portrait, for phones | 900 px |
 | `hero-video`, `hero-video-m` | First frame of `assets/video/hero.mp4` (16:9) and `hero-m.mp4` (2:3). If the video changes, export these again | 1280 px, 480 px |
 | `about-canyon`, `dest-greece`, `dest-italy`, `dest-maldives`, `gal-river` | portrait | 900 to 1100 px |
 | `dest-japan`, `dest-india`, `exp-*`, `gal-*`, `jour-alps`, `enquiry` | 3:2 landscape | 1000 to 1500 px |

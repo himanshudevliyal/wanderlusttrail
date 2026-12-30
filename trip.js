@@ -1,91 +1,4 @@
-const $ = (s, root = document) => root.querySelector(s);
-const $$ = (s, root = document) => [...root.querySelectorAll(s)];
-const trip = document.body.dataset; // name, picture and search words of the trip on this page
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/* ---------- Header and menus: same behaviour as script.js ---------- */
-const regions = $('.nav__toggle');
-const burger = $('.header__burger');
-function setRegions(open) {
-    regions.setAttribute('aria-expanded', open);
-    $('#regions').hidden = !open;
-}
-function setNav(open) {
-    burger.setAttribute('aria-expanded', open);
-    $('#nav').classList.toggle('is-open', open);
-    if (!open) setRegions(false);
-}
-const header = $('.header');
-let lastY = scrollY;
-let turnY = scrollY; // where the scroll last changed direction
-let goingDown = false;
-function showHeader(show) {
-    header.classList.toggle('is-away', !show);
-    if (show) header.classList.toggle('is-top', scrollY < 120);
-}
-showHeader(true);
-addEventListener('scroll', () => {
-    const y = Math.max(0, scrollY);
-    if (y === lastY) return;
-    if (y > lastY !== goingDown) { goingDown = !goingDown; turnY = lastY; }
-    lastY = y;
-    if (y < 120 || (!goingDown && turnY - y > 8)) showHeader(true);
-    else if (goingDown && y - turnY > 60 && !$('#nav').classList.contains('is-open')) { setRegions(false); showHeader(false); }
-}, { passive: true });
-header.addEventListener('focusin', () => showHeader(true));
-regions.addEventListener('click', () => setRegions($('#regions').hidden));
-burger.addEventListener('click', () => setNav(burger.getAttribute('aria-expanded') !== 'true'));
-$$('#nav a').forEach((a) => a.addEventListener('click', () => setNav(false)));
-document.addEventListener('click', (e) => {
-    if (!e.target.closest('.nav__group')) setRegions(false);
-    if (!e.target.closest('.header')) setNav(false);
-});
-document.addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape') return;
-    if (!$('#regions').hidden) { setRegions(false); regions.focus(); }
-    else if (burger.getAttribute('aria-expanded') === 'true') { setNav(false); burger.focus(); }
-});
-
-/* ---------- Search: packages and regions found on this page ---------- */
-const search = $('.search');
-const searchInput = $('.search input');
-const searchItems = [
-    { href: location.pathname, title: trip.trip, note: 'Package, this page', img: trip.img, words: trip.words },
-    ...$$('.tour a').map((a) => ({ href: a.href, title: $('strong', a).textContent, note: `Package, ${$('.tour__meta', a).firstElementChild.textContent}, from ${$('.tour__foot b', a).textContent}`, img: $('img', a).getAttribute('src'), words: a.textContent })),
-    ...$$('#regions a').map((a) => ({ href: a.href, title: a.textContent, note: 'Region', words: '' })),
-].map((item) => ({ ...item, text: ` ${item.title} ${item.words}`.toLowerCase().replace(/[^a-z0-9]+/g, ' ') }));
-function showResults() {
-    const words = searchInput.value.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
-    const found = searchItems.filter((item) => words.every((word) => item.text.includes(` ${word}`))).slice(0, words.length ? 12 : 5);
-    $('.search__status').textContent = !words.length ? 'Popular packages'
-        : found.length ? `${found.length} ${found.length === 1 ? 'result' : 'results'}`
-        : 'Nothing found. Try a country or region, or send us an enquiry.';
-    $('.search__results').replaceChildren(...found.map((item) => {
-        const li = document.createElement('li');
-        const a = Object.assign(document.createElement('a'), { href: item.href });
-        if (item.img) a.append(Object.assign(document.createElement('img'), { src: item.img, alt: '' }));
-        const box = document.createElement('span');
-        box.append(Object.assign(document.createElement('b'), { textContent: item.title }), Object.assign(document.createElement('span'), { textContent: item.note }));
-        a.append(box);
-        li.append(a);
-        return li;
-    }));
-}
-$('.header__search').addEventListener('click', () => {
-    setNav(false);
-    searchInput.value = '';
-    showResults();
-    search.showModal();
-    searchInput.focus();
-});
-searchInput.addEventListener('input', showResults);
-$('.search__bar').addEventListener('submit', (e) => {
-    e.preventDefault();
-    if (searchInput.value.trim()) $('.search__results a')?.click();
-});
-$('.search__close').addEventListener('click', () => search.close());
-search.addEventListener('click', (e) => { if (e.target === search) search.close(); });
-
+/* Trip details page. Runs after header.js. */
 /* ---------- Section links: mark the section being read ---------- */
 const tabs = $$('.tabs__bar a');
 const tabSections = tabs.map((a) => $(a.hash));
@@ -160,15 +73,8 @@ function fillEnquiry(line = month.selectedIndex ? `We would like to travel in ${
     else if (tripNote.dataset.auto && tripNote.value.startsWith(tripNote.dataset.auto)) tripNote.value = line + tripNote.value.slice(tripNote.dataset.auto.length);
     tripNote.dataset.auto = line;
 }
-let lenis;
 
-/* ---------- Forms: no backend yet, so each opens a filled-in email ---------- */
-[[enquiry, () => enquiry.elements.Subject.value], [$('.newsletter'), () => 'Newsletter sign-up']].forEach(([form, subject]) => form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const lines = [...new FormData(form)].filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`);
-    location.href = `mailto:sales@wanderlusttrail.co.in?subject=${encodeURIComponent(subject())}&body=${encodeURIComponent(lines.join('\n'))}`;
-}));
-$('#year').textContent = today.getFullYear();
+mailForm(enquiry, () => enquiry.elements.Subject.value);
 
 /* ---------- Photo viewer: Fancybox, opened from the gallery or the button in the hero ---------- */
 Fancybox.bind('[data-fancybox]', {
@@ -192,14 +98,6 @@ const watcher = new IntersectionObserver((entries) => {
 
 /* ---------- Motion ---------- */
 if (window.gsap && window.ScrollTrigger && !calm) {
-    gsap.registerPlugin(ScrollTrigger);
-    if (window.Lenis) { // smooth scrolling, on GSAP's clock
-        lenis = new Lenis({ lerp: .075, wheelMultiplier: .9, anchors: true, prevent: (el) => (el.id === 'nav' && el.classList.contains('is-open')) || el.classList.contains('search') || el.classList.contains('booking') });
-        lenis.on('scroll', ScrollTrigger.update);
-        gsap.ticker.add((time) => lenis.raf(time * 1000));
-        gsap.ticker.lagSmoothing(0);
-    }
-
     gsap.timeline({ defaults: { ease: 'power3.out' } })
         .from('.trip-hero__photo img', { scale: 1.25, duration: 2 }, 0)
         .from('.trip-hero__copy > *', { y: 60, opacity: 0, duration: 1, stagger: .12, clearProps: 'all' }, .3)
@@ -223,5 +121,4 @@ if (window.gsap && window.ScrollTrigger && !calm) {
     gsap.from('.route__photo', { clipPath: 'inset(0% 100% 0% 0%)', duration: 1.1, stagger: .25, ease: 'power3.inOut', clearProps: 'clipPath', scrollTrigger: { trigger: '.route', start: 'top 85%', once: true } });
     gsap.fromTo('.days', { '--done': 0 }, { '--done': 1, ease: 'none', scrollTrigger: { trigger: '.days', start: 'top 55%', end: 'bottom 55%', scrub: true } });
     gsap.from('.shots__grid .frame', { y: 70, opacity: 0, duration: .9, stagger: .1, ease: 'power3.out', clearProps: 'all', scrollTrigger: { trigger: '.shots__grid', start: 'top 85%', once: true } });
-    addEventListener('load', () => ScrollTrigger.refresh());
 }

@@ -149,7 +149,7 @@ html:has(.trip-page) { scroll-padding-top: calc(var(--header-h) + 4.5rem); } /* 
 .covers__no li::before { background: #ece6d8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22' fill='none' stroke='%23414651' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m8 8 6 6m0-6-6 6'/%3E%3C/svg%3E"); }
 
 /* ---------- Price panel ---------- */
-.price { position: sticky; top: 5.5rem; padding: 1.75rem; border-top: 3px solid var(--forest); background: #fff; transition: top .5s var(--ease); }
+.price { position: sticky; top: 5.5rem; padding: 1.75rem; border-radius: var(--roundness--medium); background: #fff; transition: top .5s var(--ease); }
 .header:not(.is-away):not(.is-top) ~ main .price { top: calc(var(--header-h) + 5rem); }
 .price__from { color: var(--_themes---colors--text-muted); }
 .price__from b { margin-right: .3rem; font-size: 2.5rem; font-weight: 400; line-height: 1.1; letter-spacing: -.02em; color: var(--_palette---black); }

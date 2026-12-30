@@ -35,6 +35,11 @@ addEventListener('scroll', () => {
 }, { passive: true });
 header.addEventListener('focusin', () => showHeader(true)); // reachable by keyboard
 regions.addEventListener('click', () => setRegions($('#regions').hidden));
+// Destinations menu: the large photo follows the link under the pointer or the keyboard
+$$('.nav__region').forEach((a) => ['pointerenter', 'focus'].forEach((type) => a.addEventListener(type, () => {
+    $('.nav__region.is-shown').classList.remove('is-shown');
+    a.classList.add('is-shown');
+})));
 burger.addEventListener('click', () => setNav(burger.getAttribute('aria-expanded') !== 'true'));
 $$('#nav a').forEach((a) => a.addEventListener('click', () => setNav(false)));
 document.addEventListener('click', (e) => {
@@ -63,7 +68,7 @@ addItems('.tour a', textOf('strong'), (a) => `Package, ${$('.tour__meta', a).fir
 addItems('.place', textOf('.place__name'), () => 'Destination');
 addItems('.trend', textOf('strong'), () => 'Destination');
 addItems('.regions__list a', (a) => a.textContent.trim(), () => 'Region');
-addItems('#regions a', (a) => a.textContent.trim(), () => 'Region');
+addItems('.nav__region', (a) => $('b', a).textContent, () => 'Region');
 
 function showResults() {
     const words = searchInput.value.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);

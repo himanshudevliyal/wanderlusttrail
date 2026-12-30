@@ -1,4 +1,4 @@
-/* Scroll animation shared by index.html and index-2.html. Skipped when the visitor asks for less motion. */
+/* Scroll animation shared by every page. Skipped when the visitor asks for less motion. */
 if (window.gsap && window.ScrollTrigger && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     gsap.registerPlugin(ScrollTrigger);
     const all = (s, root = document) => [...root.querySelectorAll(s)];
@@ -27,7 +27,7 @@ if (window.gsap && window.ScrollTrigger && !matchMedia('(prefers-reduced-motion:
     });
 
     // Card groups: each card rises after the one before it
-    all('.regions__list, .places__grid, .trending__grid, .deals__grid, .steps__list, .arches, .packs, .notes, .reasons').forEach((group) => {
+    all('.regions__list, .region-grid, .places__grid, .trending__grid, .deals__grid, .steps__list, .arches, .packs, .notes, .reasons').forEach((group) => {
         gsap.from(group.children, {
             y: 90, opacity: 0, duration: .9, stagger: .12, ease: 'power3.out', clearProps: 'transform,opacity',
             scrollTrigger: { trigger: group, start: 'top 88%', once: true },

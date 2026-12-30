@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>All destinations: ten regions, from India to Antarctica | Wanderlust Trail</title>
+    <meta name="description" content="All the regions Wanderlust Trail plans trips to: UK and Europe, India, Asia, the Middle East, islands, America and Canada, Africa, Australia, South America and Antarctica.">
+    <link rel="icon" href="assets/images/pin.png">
+    <link rel="preload" as="image" href="assets/images/banner-flight.webp" fetchpriority="high">
+    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/Inter-latin.woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="trip.css">
+    <link rel="stylesheet" href="trips.css">
+    <script src="assets/js/gsap.min.js" defer></script>
+    <script src="assets/js/ScrollTrigger.min.js" defer></script>
+    <script src="assets/js/lenis.min.js" defer></script>
+    <script src="header.js" defer></script>
+    <script src="motion.js" defer></script>
+</head>
+<body class="trip-page">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ========== Header ========== -->
+<header class="header">
+    <a class="header__logo" href="index.html"><img src="assets/images/logo.png" width="838" height="316" alt="Wanderlust Trail, home"></a>
+
+    <nav class="nav" id="nav" aria-label="Main">
+        <div class="nav__group">
+            <button class="nav__link nav__toggle" type="button" aria-expanded="false" aria-controls="regions">
+                Destinations
+                <svg width="12" height="8" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m1 1 5 5 5-5"/></svg>
+            </button>
+            <div class="nav__menu" id="regions" hidden>
+                <a class="nav__region is-shown" href="trips.html?region=uk-europe"><img src="assets/images/menu/uk-europe.webp" width="560" height="640" alt="" loading="lazy"><span><b>UK &amp; Europe</b><svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12 12 2M4 2h8v8"/></svg><small>Paris, Santorini, Rome</small></span><span class="nav__peek" aria-hidden="true"><img src="assets/images/menu/uk-europe.webp" width="560" height="640" alt="" loading="lazy"><span>UK &amp; Europe<small>9 trips</small></span></span></a>
+                <a class="nav__region" href="trips.html?region=india"><img src="assets/images/menu/india.webp" width="560" height="640" alt="" loading="lazy"><span><b>India</b><svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12 12 2M4 2h8v8"/></svg><small>Kashmir, Kerala, Rajasthan</small></span><span class="nav__peek" aria-hidden="true"><img src="assets/images/menu/india.webp" width="560" height="640" alt="" loading="lazy"><span>India<small>5 trips</small></span></span></a>
+                <a class="nav__region" href="trips.html?region=asia"><img src="assets/images/menu/asia.webp" width="560" height="640" alt="" loading="lazy"><span><b>Asia</b><svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12 12 2M4 2h8v8"/></svg><small>Kyoto, Bali, Bangkok</small></span><span class="nav__peek" aria-hidden="true"><img src="assets/images/menu/asia.webp" width="560" height="640" alt="" loading="lazy"><span>Asia<small>4 trips</small></span></span></a>
+                <a class="nav__region" href="trips.html?region=middle-east"><img src="assets/images/menu/middle-east.webp" width="560" height="640" alt="" loading="lazy"><span><b>Middle East</b><svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12 12 2M4 2h8v8"/></svg><small>Dubai, Cairo, the Nile</small></span><span class="nav__peek" aria-hidden="true"><img src="assets/images/menu/middle-east.webp" width="560" height="640" alt="" loading="lazy"><span>Middle East<small>2 trips</small></span></span></a>
+                <a class="nav__region" href="trips.html?region=island"><img src="assets/images/menu/island.webp" width="560" height="640" alt="" loading="lazy"><span><b>Islands</b><svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12 12 2M4 2h8v8"/></svg><small>Maldives, Mauritius, Seychelles</small></span><span class="nav__peek" aria-hidden="true"><img src="assets/images/menu/island.webp" width="560" height="640" alt="" loading="lazy"><span>Islands<small>3 trips</small></span></span></a>
+                <a class="nav__region" href="trips.html?region=america-canada"><img src="assets/images/menu/america-canada.webp" width="560" height="640" alt="" loading="lazy"><span><b>America &amp; Canada</b><svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12 12 2M4 2h8v8"/></svg><small>Las Vegas, Toronto, Banff</small></span><span class="nav__peek" aria-hidden="true"><img src="assets/images/menu/america-canada.webp" width="560" height="640" alt="" loading="lazy"><span>America &amp; Canada<small>2 trips</small></span></span></a>
+                <a class="nav__region" href="trips.html?region=africa"><img src="assets/images/menu/africa.webp" width="560" height="640" alt="" loading="lazy"><span><b>Africa</b><svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12 12 2M4 2h8v8"/></svg><small>Masai Mara, Kruger, Cape Town</small></span><span class="nav__peek" aria-hidden="true"><img src="assets/images/menu/africa.webp" width="560" height="640" alt="" loading="lazy"><span>Africa<small>2 trips</small></span></span></a>
+                <a class="nav__region" href="trips.html?region=australia"><img src="assets/images/menu/australia.webp" width="560" height="640" alt="" loading="lazy"><span><b>Australia</b><svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12 12 2M4 2h8v8"/></svg><small>Melbourne, Cairns, Sydney</small></span><span class="nav__peek" aria-hidden="true"><img src="assets/images/menu/australia.webp" width="560" height="640" alt="" loading="lazy"><span>Australia<small>1 trip</small></span></span></a>
+                <a class="nav__region" href="trips.html?region=south-america"><img src="assets/images/menu/south-america.webp" width="560" height="640" alt="" loading="lazy"><span><b>South America</b><svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12 12 2M4 2h8v8"/></svg><small>Rio, Iguassu, Machu Picchu</small></span><span class="nav__peek" aria-hidden="true"><img src="assets/images/menu/south-america.webp" width="560" height="640" alt="" loading="lazy"><span>South America<small>2 trips</small></span></span></a>
+                <a class="nav__region" href="trips.html?region=antarctica"><img src="assets/images/menu/antarctica.webp" width="560" height="640" alt="" loading="lazy"><span><b>Antarctica</b><svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12 12 2M4 2h8v8"/></svg><small>Icebergs and the Drake Passage</small></span><span class="nav__peek" aria-hidden="true"><img src="assets/images/menu/antarctica.webp" width="560" height="640" alt="" loading="lazy"><span>Antarctica<small>1 trip</small></span></span></a>
+                <a class="nav__all" href="destinations.html" aria-current="page"><b>All destinations</b><svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12 12 2M4 2h8v8"/></svg></a>
+            </div>
+        </div>
+        <a class="nav__link" href="index.html#experiences">Experiences</a>
+        <a class="nav__link" href="trips.html">Packages</a>
+        <a class="nav__link" href="france-with-swiss.html">France &amp; Swiss</a>
+        <a class="nav__link" href="index.html#about">About</a>
+        <a class="nav__link" href="index.html#journal" style="--n: 5">Journal</a>
+    </nav>
+
+    <div class="header__side">
+        <button class="header__search" type="button" aria-haspopup="dialog" aria-label="Search trips"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search trips</span></button>
+        <a class="btn header__cta" href="#enquiry">Plan your trip</a>
+    </div>
+    <button class="header__burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">
+        <svg width="24" height="16" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 2h24M0 14h24"/></svg>
+    </button>
+</header>
+
+<!-- Search: script.js fills the results from the destinations and packages on this page -->
+<dialog class="search" aria-label="Search trips">
+    <form class="search__bar" role="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input type="text" inputmode="search" enterkeyhint="search" placeholder="Try Greece, Kerala or Asia" aria-label="Search destinations and packages" autocomplete="off">
+        <button type="button" class="search__close">Close</button>
+    </form>
+    <p class="search__status" role="status"></p>
+    <ul class="search__results"></ul>
+</dialog>
+
+<main id="main">
+
+    <!-- ========== Title ========== -->
+    <section class="list-hero list-hero--short">
+        <picture><img src="assets/images/banner-flight.webp" width="1920" height="900" alt="A plane wing above clouds at sunrise" fetchpriority="high"></picture>
+        <div class="list-hero__copy">
+            <nav class="trip-hero__path" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-current="page">Destinations</span></nav>
+            <h1>Pick a corner <em>of the world</em></h1>
+            <p>From a weekend in Udaipur to three weeks on the ice. Choose a region to see its trips.</p>
+        </div>
+    </section>
+
+    <!-- ========== Regions ========== -->
+    <section class="list" id="regions-all" aria-label="Regions">
+        <div class="wrap region-grid">
+            <a class="region" href="trips.html?region=uk-europe">
+                <img src="assets/images/pkg-greece.webp" width="900" height="624" alt="White houses of Oia at dusk">
+                <span class="region__copy"><strong>UK &amp; Europe</strong><span>Paris, Santorini, Rome and the Swiss Alps</span></span><span class="region__count">9 trips</span></a>
+            <a class="region" href="trips.html?region=india">
+                <img src="assets/images/jour-taj.webp" width="600" height="400" alt="The Taj Mahal reflected in its long pool">
+                <span class="region__copy"><strong>India</strong><span>Kashmir, Kerala, Rajasthan and Nepal</span></span><span class="region__count">5 trips</span></a>
+            <a class="region" href="trips.html?region=asia">
+                <img src="assets/images/dest-japan.webp" width="1500" height="1001" alt="A pagoda at the end of an old street in Kyoto" loading="lazy">
+                <span class="region__copy"><strong>Asia</strong><span>Kyoto, Bali, Bangkok and Ha Long Bay</span></span><span class="region__count">4 trips</span></a>
+            <a class="region" href="trips.html?region=middle-east">
+                <img src="assets/images/gal-egypt.webp" width="1000" height="667" alt="The pyramids of Giza" loading="lazy">
+                <span class="region__copy"><strong>Middle East</strong><span>Dubai, Abu Dhabi, Cairo and the Nile</span></span><span class="region__count">2 trips</span></a>
+            <a class="region" href="trips.html?region=island">
+                <img src="assets/images/dest-maldives.webp" width="900" height="1125" alt="Overwater villas across a turquoise lagoon" loading="lazy">
+                <span class="region__copy"><strong>Islands</strong><span>Maldives, Mauritius and Seychelles</span></span><span class="region__count">3 trips</span></a>
+            <a class="region" href="trips.html?region=america-canada">
+                <img src="assets/images/about-road.webp" width="900" height="636" alt="A yellow van on a desert road between red cliffs" loading="lazy">
+                <span class="region__copy"><strong>America &amp; Canada</strong><span>Las Vegas, Toronto and Banff</span></span><span class="region__count">2 trips</span></a>
+            <a class="region" href="trips.html?region=africa">
+                <img src="assets/images/exp-wildlife.webp" width="1300" height="869" alt="A safari jeep on the savanna at sunset" loading="lazy">
+                <span class="region__copy"><strong>Africa</strong><span>Masai Mara, Kruger and Cape Town</span></span><span class="region__count">2 trips</span></a>
+            <a class="region" href="trips.html?region=australia">
+                <img src="assets/images/trip/sydney.webp" width="1536" height="864" alt="The Sydney Opera House and Harbour Bridge at dusk" loading="lazy">
+                <span class="region__copy"><strong>Australia</strong><span>Melbourne, Cairns and Sydney</span></span><span class="region__count">1 trip</span></a>
+            <a class="region" href="trips.html?region=south-america">
+                <img src="assets/images/trip/rio-christ.webp" width="1024" height="640" alt="Christ the Redeemer above Rio de Janeiro" loading="lazy">
+                <span class="region__copy"><strong>South America</strong><span>Rio, Iguassu and Machu Picchu</span></span><span class="region__count">2 trips</span></a>
+            <a class="region" href="trips.html?region=antarctica">
+                <img src="assets/images/trip/antarctica.webp" width="1536" height="960" alt="A tall iceberg in still, dark water" loading="lazy">
+                <span class="region__copy"><strong>Antarctica</strong><span>Icebergs and the Drake Passage</span></span><span class="region__count">1 trip</span></a>
+        </div>
+    </section>
+
+    <!-- ========== Every trip, by region ========== -->
+    <section class="dir" id="all-trips">
+        <div class="wrap">
+            <div class="head"><h2>Every trip, <em>region by region</em></h2><a class="link" href="trips.html">Filter by price and length</a></div>
+            <details class="dir__row" name="dir" open><summary><img src="assets/images/menu/uk-europe.webp" width="560" height="640" alt="" loading="lazy"><b>UK &amp; Europe</b><span>9 trips</span><span>From ₹70,000</span></summary>
+            <div class="dir__body"><ul>
+                <li><a href="france-with-swiss.html"><b>Panoramic France with Swiss</b><span>7 days, from ₹1,40,000</span></a></li>
+                <li><a href="https://wanderlusttrail.co.in/trip/go-greece/"><b>Go Greece</b><span>7 days, from ₹70,000</span></a></li>
+                <li><a href="https://wanderlusttrail.co.in/trip/unexplored-italy/"><b>Unexplored Italy</b><span>9 days, from ₹1,70,000</span></a></li>
+                <li><a href="https://wanderlusttrail.co.in/trip/discover-iceland/"><b>Discover Iceland</b><span>6 days, from ₹1,30,000</span></a></li>
+                <li><a href="https://wanderlusttrail.co.in/trip/norway-highlights/"><b>Norway Highlights</b><span>8 days, from ₹1,90,000</span></a></li>
+                <li><a href="https://wanderlusttrail.co.in/trip/glimpses-of-spain/"><b>Glimpses of Spain</b><span>7 days, from ₹70,000</span></a></li>
+                <li><a href="https://wanderlusttrail.co.in/trip/kathmandu-3/"><b>Majestic Alps Trails</b><span>7 days, from ₹1,15,000</span></a></li>
+                <li><a href="https://wanderlusttrail.co.in/trip/youth-special-paris-with-amsterdam-2/"><b>Paris with Amsterdam</b><span>7 days, from ₹90,000</span></a></li>
+                <li><a href="https://wanderlusttrail.co.in/trip/best-of-finland/"><b>Best of Finland</b><span>6 days, from ₹90,000</span></a></li>
+            </ul><a class="link" href="trips.html?region=uk-europe">See them with photos</a></div></details>
+            <details class="dir__row" name="dir"><summary><img src="assets/images/menu/india.webp" width="560" height="640" alt="" loading="lazy"><b>India</b><span>5 trips</span><span>From ₹15,000</span></summary>
+            <div class="dir__body"><ul>
+                <li><a href="https://wanderlusttrail.co.in/trip/paradise-on-earth-kashmir/"><b>Paradise on Earth, Kashmir</b><span>7 days, from ₹35,000</span></a></li>
+                <li><a href="https://wanderlusttrail.co.in/trip/royal-rajasthan/"><b>Royal Rajasthan</b><span>7 days, from ₹25,000</span></a></li>
+                <li><a href="https://wanderlusttrail.co.in/trip/enchanting-kerala/"><b>Enchanting Kerala</b><span>7 days, from ₹28,000</span></a></li>
+                <li><a href="https://wanderlusttrail.co.in/trip/nothing-like-nepal/"><b>Nothing Like Nepal</b><span>6 days, from ₹30,000</span></a></li>
+                <li><a href="https://wanderlusttrail.co.in/trip/udaipur-blues/"><b>Udaipur Blues</b><span>4 days, from ₹15,000</span></a></li>
+            </ul><a class="link" href="trips.html?region=india">See them with photos</a></div></details>
+            <details class="dir__row" name="dir"><summary><img src="assets/images/menu/asia.webp" width="560" height="640" alt="" loading="lazy"><b>Asia</b><span>4 trips</span><span>From ₹22,000</span></summary>
+            <div class="dir__body"><ul>
+                <li><a href="https://wanderlusttrail.co.in/trip/enchanting-japan/"><b>Enchanting Japan</b><span>8 days, from ₹1,80,000</span></a></li>
+                <li><a href="https://wanderlusttrail.co.in/trip/beautiful-bali/"><b>Beautiful Bali</b><span>5 days, from ₹35,000</span></a></li>
+                <li><a href="https://wanderlusttrail.co.in/trip/magical-thailand/"><b>Magical Thailand</b><span>6 days, from ₹22,000</span></a></li>
+                <li><a href="https://wanderlusttrail.co.in/trip/highlights-of-vietnam/"><b>Highlights of Vietnam</b><span>6 days, price on request</span></a></li>
+            </ul><a class="link" href="trips.html?region=asia">See them with photos</a></div></details>
+            <details class="dir__row" name="dir"><summary><img src="assets/images/menu/middle-east.webp" width="560" height="640" alt="" loading="lazy"><b>Middle East</b><span>2 trips</span><span>From ₹60,000</span></summary>
+            <div class="dir__body"><ul>
+                <li><a href="https://wanderlusttrail.co.in/trip/best-of-dubai-with-abu-dhabi/"><b>Best of Dubai with Abu Dhabi</b><span>7 days, from ₹60,000</span></a></li>
+                <li><a href="https://wanderlusttrail.co.in/trip/wanders-of-egypt/"><b>Wanders of Egypt</b><span>8 days, from ₹1,00,000</span></a></li>
+            </ul><a class="link" href="trips.html?region=middle-east">See them with photos</a></div></details>
+            <details class="dir__row" name="dir"><summary><img src="assets/images/menu/island.webp" width="560" height="640" alt="" loading="lazy"><b>Islands</b><span>3 trips</span><span>From ₹65,000</span></summary>
+            <div class="dir__body"><ul>
+                <li><a href="https://wanderlusttrail.co.in/trip/mesmerising-maldives/"><b>Mesmerising Maldives</b><span>5 days, price on request</span></a></li>
+                <li><a href="https://wanderlusttrail.co.in/trip/beautiful-seychelles/"><b>Beautiful Seychelles</b><span>9 days, from ₹65,000</span></a></li>
+                <li><a href="https://wanderlusttrail.co.in/trip/mesmerising-mauritius/"><b>Mesmerising Mauritius</b><span>7 days, from ₹80,000</span></a></li>
+            </ul><a class="link" href="trips.html?region=island">See them with photos</a></div></details>
+            <details class="dir__row" name="dir"><summary><img src="assets/images/menu/america-canada.webp" width="560" height="640" alt="" loading="lazy"><b>America &amp; Canada</b><span>2 trips</span><span>From ₹1,30,000</span></summary>
+            <div class="dir__body"><ul>
+                <li><a href="https://wanderlusttrail.co.in/trip/canada-trails/"><b>Canada Trails</b><span>14 days, from ₹2,50,000</span></a></li>
+                <li><a href="https://wanderlusttrail.co.in/trip/usa-western-wanders/"><b>USA Western Wanders</b><span>8 days, from ₹1,30,000</span></a></li>
+            </ul><a class="link" href="trips.html?region=america-canada">See them with photos</a></div></details>
+            <details class="dir__row" name="dir"><summary><img src="assets/images/menu/africa.webp" width="560" height="640" alt="" loading="lazy"><b>Africa</b><span>2 trips</span><span>From ₹2,20,000</span></summary>
+            <div class="dir__body"><ul>
+                <li><a href="https://wanderlusttrail.co.in/trip/exotic-kenya-with-tanzania/"><b>Exotic Kenya with Tanzania</b><span>12 days, from ₹2,80,000</span></a></li>
+                <li><a href="https://wanderlusttrail.co.in/trip/scenic-south-africa-with-kruger/"><b>Scenic South Africa with Kruger</b><span>12 days, from ₹2,20,000</span></a></li>
+            </ul><a class="link" href="trips.html?region=africa">See them with photos</a></div></details>
+            <details class="dir__row" name="dir"><summary><img src="assets/images/menu/australia.webp" width="560" height="640" alt="" loading="lazy"><b>Australia</b><span>1 trip</span><span>From ₹1,50,000</span></summary>
+            <div class="dir__body"><ul>
+                <li><a href="https://wanderlusttrail.co.in/trip/amazing-australia/"><b>Amazing Australia</b><span>9 days, from ₹1,50,000</span></a></li>
+            </ul><a class="link" href="trips.html?region=australia">See it with photos</a></div></details>
+            <details class="dir__row" name="dir"><summary><img src="assets/images/menu/south-america.webp" width="560" height="640" alt="" loading="lazy"><b>South America</b><span>2 trips</span><span>From ₹4,10,000</span></summary>
+            <div class="dir__body"><ul>
+                <li><a href="https://wanderlusttrail.co.in/trip/splendid-south-america-with-amazon/"><b>South America with Amazon</b><span>14 days, from ₹5,50,000</span></a></li>
+                <li><a href="https://wanderlusttrail.co.in/trip/splendid-south-america-with-amazon-2/"><b>Splendid South America</b><span>11 days, from ₹4,10,000</span></a></li>
+            </ul><a class="link" href="trips.html?region=south-america">See them with photos</a></div></details>
+            <details class="dir__row" name="dir"><summary><img src="assets/images/menu/antarctica.webp" width="560" height="640" alt="" loading="lazy"><b>Antarctica</b><span>1 trip</span><span>From ₹18,34,000</span></summary>
+            <div class="dir__body"><ul>
+                <li><a href="https://wanderlusttrail.co.in/trip/antarctica-and-patagonia-legendary-ice-and-epic-fjords-by-nat-geo/"><b>Antarctica and Patagonia</b><span>20 days, from ₹18,34,000</span></a></li>
+            </ul><a class="link" href="trips.html?region=antarctica">See it with photos</a></div></details>
+        </div>
+    </section>
+
+    <!-- ========== Enquiry ========== -->
+    <section class="enquiry torn-top" id="enquiry">
+        <div class="wrap enquiry__grid has-doodle">
+            <img class="doodle doodle--sailboat" src="assets/images/doodles/sailboat.svg" width="300" height="220" alt="" loading="lazy">
+            <div class="enquiry__intro">
+                <div><h2>Not sure <em>where yet?</em></h2><p class="lead">Tell us your dates and what you enjoy. We will suggest a few places and call you back.</p></div>
+                <div class="enquiry__contact">
+                    <p>Rather talk now?</p>
+                    <a class="enquiry__phone" href="tel:+919716480021">+91 97164 80021</a>
+                    <a href="mailto:sales@wanderlusttrail.co.in">sales@wanderlusttrail.co.in</a>
+                </div>
+            </div>
+            <form class="enquiry__form">
+                <h3>Tell us about your trip</h3>
+                <div class="enquiry__row">
+                    <input name="Name" placeholder="Your name" aria-label="Your name" autocomplete="name" required>
+                    <input name="Phone" type="tel" placeholder="Phone number" aria-label="Phone number" autocomplete="tel" required>
+                </div>
+                <input name="Email" type="email" placeholder="Email" aria-label="Email" autocomplete="email" required>
+                <textarea name="Trip" rows="5" placeholder="Where, when and how many of you" aria-label="Where, when and how many of you"></textarea>
+                <button class="btn" type="submit">Send enquiry</button>
+            </form>
+        </div>
+    </section>
+</main>
+
+<!-- ========== Footer ========== -->
+<footer class="footer">
+    <picture class="footer__photo">
+        <source media="(max-width: 600px)" srcset="assets/images/footer-beach-m.webp">
+        <img src="assets/images/footer-beach.webp" width="2000" height="1331" alt="" loading="lazy">
+    </picture>
+
+    <form class="newsletter wrap">
+        <h2>Travel ideas, straight <span>to <em>your inbox</em></span></h2>
+        <div><input name="Email" type="email" placeholder="Your email address" aria-label="Email address" autocomplete="email" required><button type="submit">Subscribe</button></div>
+        <p>New places and trip ideas, now and then.</p>
+    </form>
+
+    <div class="wrap footer__grid">
+        <div class="footer__brand">
+            <img src="assets/images/logo-light.png" width="838" height="316" alt="Wanderlust Trail" loading="lazy">
+            <p>Private, custom-planned trips, put together in Faridabad and taken all over the world.</p>
+            <div class="footer__chips">
+                <a href="trips.html?region=india"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path fill="#ff9933" d="M0 0h22v7.4H0z"/><path fill="#fff" d="M0 7.3h22v7.4H0z"/><path fill="#138808" d="M0 14.7h22V22H0z"/><circle cx="11" cy="11" r="2.6" fill="none" stroke="#000080"/></svg>India</a>
+                <a href="trips.html?region=asia"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path fill="#fff" d="M0 0h22v22H0z"/><circle cx="11" cy="11" r="5" fill="#bc002d"/></svg>Japan</a>
+                <a href="trips.html?region=uk-europe"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path fill="#009246" d="M0 0h8v22H0z"/><path fill="#fff" d="M7.3 0h7.4v22H7.3z"/><path fill="#ce2b37" d="M14.7 0H22v22h-7.3z"/></svg>Italy</a>
+                <a href="trips.html?region=island"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path fill="#d21034" d="M0 0h22v22H0z"/><path fill="#007e3a" d="M4 6h14v10H4z"/><path fill="#fff" d="M13 7.6a3.5 3.5 0 1 0 0 6.8 4.2 4.2 0 0 1 0-6.8z"/></svg>Maldives</a>
+                <a href="trips.html?region=uk-europe"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path fill="#02529c" d="M0 0h22v22H0z"/><path fill="#fff" d="M5.5 0h6v22h-6zM0 8h22v6H0z"/><path fill="#dc1e35" d="M7 0h3v22H7zM0 9.5h22v3H0z"/></svg>Iceland</a>
+                <a href="trips.html?region=middle-east"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path fill="#00732f" d="M0 0h22v7.4H0z"/><path fill="#fff" d="M0 7.3h22v7.4H0z"/><path fill="#000" d="M0 14.7h22V22H0z"/><path fill="#f00" d="M0 0h7v22H0z"/></svg>UAE</a>
+                <a class="footer__all" href="destinations.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>View all destinations</a>
+            </div>
+        </div>
+        <nav aria-label="Footer">
+            <h2>Explore</h2>
+            <a href="destinations.html">Destinations</a><a href="index.html#experiences">Experiences</a><a href="trips.html">Packages</a><a href="index.html#journal">Journal</a><a href="https://wanderlusttrail.co.in/about-us/">About us</a><a href="https://wanderlusttrail.co.in/customer-feedback/">Reviews</a>
+        </nav>
+        <nav aria-label="Regions">
+            <h2>Regions</h2>
+            <a href="trips.html?region=uk-europe">UK &amp; Europe</a><a href="trips.html?region=asia">Asia</a><a href="trips.html?region=middle-east">Middle East</a><a href="trips.html?region=africa">Africa</a><a href="trips.html?region=australia">Australia</a><a href="trips.html?region=america-canada">America &amp; Canada</a>
+        </nav>
+        <address>
+            <h2>Contact</h2>
+            <p>D2, Plot No. 5B, Sector 15A,<br>Faridabad, Haryana 121007</p>
+            <a href="tel:+919716480021">+91 97164 80021</a><a href="tel:+917838990464">+91 78389 90464</a><a href="mailto:sales@wanderlusttrail.co.in">sales@wanderlusttrail.co.in</a>
+        </address>
+    </div>
+
+    <div class="wrap footer__legal">
+        <p><span>© <span id="year">2026</span> Wanderlust Trail</span> <a href="https://wanderlusttrail.co.in/privacy-policy">Privacy statement</a></p>
+        <div class="footer__icons">
+            <!-- Social links: add the official profile URLs here once confirmed, same markup as below -->
+            <a href="tel:+919716480021" aria-label="Call us"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.100 2h3a2 2 0 0 1 2 1.700c.1 1 .4 1.900.7 2.800a2 2 0 0 1-.5 2.100L8.100 9.900a16 16 0 0 0 6 6l1.300-1.300a2 2 0 0 1 2.100-.4c.9.3 1.800.6 2.800.7a2 2 0 0 1 1.700 2z"/></svg></a>
+            <a href="mailto:sales@wanderlusttrail.co.in" aria-label="Email us"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a>
+        </div>
+    </div>
+</footer>
+
+<div class="mobile-bar">
+    <a class="btn btn--quiet" href="tel:+919716480021">Call us</a>
+    <a class="btn" href="#enquiry">Plan your trip</a>
+</div>
+</body>
+</html>
