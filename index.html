@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Wanderlust Trail | Private, custom-planned journeys</title>
+    <script>
+        // Opening intro: plays on every visit, except for links into the page, the Back button, or visitors who ask for less motion
+        if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+            document.documentElement.classList.add('is-intro');
+            setTimeout(() => { if (!window.introStarted) document.documentElement.classList.remove('is-intro'); }, 6000); // never leave the page covered
+        }
+    </script>
+    <meta name="description" content="Private, all-inclusive trips planned around you by Wanderlust Trail, Faridabad.">
+    <link rel="icon" href="assets/images/pin.png">
+    <link rel="preload" as="image" href="assets/images/hero-video.webp" media="(min-width: 601px)" fetchpriority="high">
+    <link rel="preload" as="image" href="assets/images/hero-video-m.webp" media="(max-width: 600px)" fetchpriority="high">
+    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/Inter-latin.woff2" crossorigin>
+    <link rel="stylesheet" href="assets/css/swiper-bundle.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="assets/js/gsap.min.js" defer></script>
+    <script src="assets/js/ScrollTrigger.min.js" defer></script>
+    <script src="assets/js/lenis.min.js" defer></script>
+    <script src="assets/js/swiper-bundle.min.js" defer></script>
+    <script src="script.js" defer></script>
+    <script src="motion.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ========== Header ========== -->
+<header class="header">
+    <a class="header__logo" href="#top"><img src="assets/images/logo.png" width="838" height="316" alt="Wanderlust Trail, home"></a>
+
+    <nav class="nav" id="nav" aria-label="Main">
+        <div class="nav__group">
+            <button class="nav__link nav__toggle" type="button" aria-expanded="false" aria-controls="regions">
+                Destinations
+                <svg width="12" height="8" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m1 1 5 5 5-5"/></svg>
+            </button>
+            <div class="nav__menu" id="regions" hidden>
+                <a href="https://wanderlusttrail.co.in/destinations/uk-europe/">UK &amp; Europe</a>
+                <a href="https://wanderlusttrail.co.in/destinations/america-canada/">America &amp; Canada</a>
+                <a href="https://wanderlusttrail.co.in/destinations/asia/">Asia</a>
+                <a href="https://wanderlusttrail.co.in/destinations/middle-east/">Middle East</a>
+                <a href="https://wanderlusttrail.co.in/destinations/india/">India</a>
+                <a href="https://wanderlusttrail.co.in/destinations/africa/">Africa</a>
+                <a href="https://wanderlusttrail.co.in/destinations/australia/">Australia</a>
+                <a href="https://wanderlusttrail.co.in/destinations/south-america/">South America</a>
+                <a href="https://wanderlusttrail.co.in/destinations/island/">Islands</a>
+                <a href="https://wanderlusttrail.co.in/destinations/antarctica/">Antarctica</a>
+            </div>
+        </div>
+        <a class="nav__link" href="#experiences">Experiences</a>
+        <a class="nav__link" href="#packages">Packages</a>
+        <a class="nav__link" href="#about">About</a>
+        <a class="nav__link" href="#journal">Journal</a>
+    </nav>
+
+    <div class="header__side">
+        <button class="header__search" type="button" aria-haspopup="dialog" aria-label="Search trips"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search trips</span></button>
+        <a class="btn header__cta" href="#enquiry">Plan your trip</a>
+    </div>
+    <button class="header__burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">
+        <svg width="24" height="16" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 2h24M0 14h24"/></svg>
+    </button>
+</header>
+
+<!-- Search: script.js fills the results from the destinations and packages on this page -->
+<dialog class="search" aria-label="Search trips">
+    <form class="search__bar" role="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input type="text" inputmode="search" enterkeyhint="search" placeholder="Try Greece, Kerala or Asia" aria-label="Search destinations and packages" autocomplete="off">
+        <button type="button" class="search__close">Close</button>
+    </form>
+    <p class="search__status" role="status"></p>
+    <ul class="search__results"></ul>
+</dialog>
+
+<main id="main">
+
+    <!-- ========== Hero ========== -->
+    <!-- Opening: script.js shows the hero through a plane window first, then opens it up on scroll -->
+    <div class="opening" id="top"><div class="opening__stage">
+    <p class="opening__words" aria-hidden="true"><span>Window</span><span>seat?</span></p>
+    <section class="hero">
+        <div class="hero__photo">
+            <picture>
+                <source media="(max-width: 600px)" srcset="assets/images/hero-video-m.webp">
+                <img src="assets/images/hero-video.webp" width="1280" height="720" alt="View from the bow of a wooden boat on a green alpine lake, with mountains ahead" fetchpriority="high">
+            </picture>
+            <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+        </div>
+
+        <div class="hero__top">
+            <p class="hero__tag">Private, custom-planned trips</p>
+            <h1>Take the long way <span>to <em>somewhere new</em></span></h1>
+        </div>
+
+        <div class="hero__left">
+            <h2>Planned by people <span>who <em>know the place</em></span></h2>
+            <a class="hero__badges" href="#why">
+                <img src="assets/images/badges/aussie-specialist-program.webp" width="200" height="200" alt="Aussie Specialist">
+                <img src="assets/images/badges/japan.webp" width="200" height="200" alt="Japan Travel Specialist">
+                <img src="assets/images/badges/certified-alaska.webp" width="200" height="200" alt="Certified Alaska Travel Specialist">
+                <span class="hero__more">+4</span>
+                <span>Specialist certificates</span>
+            </a>
+        </div>
+
+        <div class="hero__right">
+            <h2>Explore the world <em>your way</em></h2>
+            <p>Tell us where and when. We take care of everything in between.</p>
+            <div class="hero__actions">
+                <a class="btn btn--outline" href="#enquiry">Plan your trip</a>
+                <a class="btn btn--light" href="#destinations">Explore destinations</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="opening__ring" aria-hidden="true"></div>
+    <div class="opening__sky" aria-hidden="true">
+        <img class="opening__cloud" src="assets/images/shapes/cloud.webp" width="446" height="373" alt="">
+        <img class="opening__cloud" src="assets/images/shapes/cloud-soft.webp" width="371" height="271" alt="">
+        <img class="opening__cloud" src="assets/images/shapes/cloud-wide.webp" width="993" height="227" alt="">
+        <img class="opening__cloud" src="assets/images/shapes/cloud.webp" width="446" height="373" alt="">
+        <img class="opening__plane" src="assets/images/plane.webp" width="800" height="800" alt=""><!-- to use another plane: top view, nose pointing up, transparent background -->
+    </div>
+    </div></div>
+
+    <!-- ========== Trip planner ========== -->
+    <form class="planner" id="planner" aria-label="Trip planner">
+        <label class="planner__field"><span>Destination</span>
+            <select name="Destination"><option>Not sure yet</option><option>UK &amp; Europe</option><option>America &amp; Canada</option><option>Asia</option><option>Middle East</option><option>India</option><option>Africa</option><option>Australia</option><option>South America</option><option>Islands</option><option>Antarctica</option></select>
+        </label>
+        <label class="planner__field"><span>Travel month</span>
+            <select name="Travel month" id="month"><option>Flexible</option></select>
+        </label>
+        <label class="planner__field"><span>Travellers</span>
+            <select name="Travellers"><option>1 person</option><option selected>2 people</option><option>3 to 4 people</option><option>5 to 8 people</option><option>9 or more</option></select>
+        </label>
+        <label class="planner__field"><span>Travel style</span>
+            <select name="Travel style"><option>Open to ideas</option><option>Adventure</option><option>Luxury</option><option>Wildlife</option><option>Culture</option><option>Beach</option><option>Mountains</option></select>
+        </label>
+        <button class="btn" type="submit">Send my plan</button>
+    </form>
+
+    <!-- ========== Regions ========== -->
+    <section class="regions" id="regions-strip">
+        <div class="wrap">
+            <h2>Where in the world <em>first?</em></h2>
+            <ul class="regions__list">
+                <li><a href="https://wanderlusttrail.co.in/destinations/india/"><span class="frame"><img src="assets/images/dest-india.webp" width="1100" height="729" alt="" loading="lazy"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12z"/></svg>India</a></li>
+                <li><a href="https://wanderlusttrail.co.in/destinations/uk-europe/"><span class="frame"><img src="assets/images/pkg-paris.webp" width="900" height="598" alt="" loading="lazy"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12z"/></svg>UK &amp; Europe</a></li>
+                <li><a href="https://wanderlusttrail.co.in/destinations/asia/"><span class="frame"><img src="assets/images/dest-japan.webp" width="1500" height="1001" alt="" loading="lazy"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12z"/></svg>Asia</a></li>
+                <li><a href="https://wanderlusttrail.co.in/destinations/middle-east/"><span class="frame"><img src="assets/images/jour-dubai.webp" width="600" height="400" alt="" loading="lazy"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12z"/></svg>Middle East</a></li>
+                <li><a href="https://wanderlusttrail.co.in/destinations/island/"><span class="frame"><img src="assets/images/isle-atoll.webp" width="800" height="1067" alt="" loading="lazy"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12z"/></svg>Islands</a></li>
+                <li><a href="https://wanderlusttrail.co.in/destinations/africa/"><span class="frame"><img src="assets/images/exp-wildlife.webp" width="1300" height="869" alt="" loading="lazy"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12z"/></svg>Africa</a></li>
+                <li><a href="https://wanderlusttrail.co.in/destinations/america-canada/"><span class="frame"><img src="assets/images/about-road.webp" width="900" height="636" alt="" loading="lazy"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12z"/></svg>America &amp; Canada</a></li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ========== About ========== -->
+    <section class="about wrap" id="about">
+        <h2 class="about__statement" data-reveal>Every trip we plan starts with a <em>conversation,</em> not a catalogue.</h2>
+        <figure class="about__tall frame" data-parallax><img src="assets/images/about-canyon.webp" width="1000" height="1500" alt="A river winding through a deep, mossy canyon in Iceland" loading="lazy"></figure>
+        <figure class="about__wide frame" data-parallax><img src="assets/images/about-lake.webp" width="1600" height="1067" alt="Rowing boats on a clear turquoise lake below the Dolomites" loading="lazy"></figure>
+        <figure class="about__small frame"><img src="assets/images/about-road.webp" width="900" height="636" alt="A yellow camper van on a desert road between red cliffs" loading="lazy"></figure>
+        <div class="about__text" data-reveal>
+            <p>Wanderlust Trail is a travel company in Faridabad. For 15 years we have put together private, all-inclusive journeys for couples, families and groups of friends.</p>
+            <a class="link" href="https://wanderlusttrail.co.in/about-us/">Discover more</a>
+        </div>
+    </section>
+
+    <!-- ========== Planning made easy: three cards with line drawings ========== -->
+    <section class="ease" id="made-easy">
+        <div class="wrap ease__grid">
+            <div class="ease__main">
+                <div class="ease__head">
+                    <h2 data-reveal>Travel planning, <em>made easy.</em></h2>
+                    <img class="doodle doodle--route" src="assets/images/doodles/route.svg" width="470" height="250" alt="" loading="lazy">
+                </div>
+                <ul class="ease__cards">
+                    <li class="ease__card"><h3>Plenty of choice</h3><p>Beaches, mountains, old cities or a safari, across ten regions of the world.</p><span class="ease__art"><img src="assets/images/doodles/card-choices.webp" width="640" height="640" alt="" loading="lazy"></span></li>
+                    <li class="ease__card"><h3>Planned by specialists</h3><p>Certified destination specialists draw your route and look after the bookings.</p><span class="ease__art"><img src="assets/images/doodles/card-planner.webp" width="640" height="640" alt="" loading="lazy"></span></li>
+                    <li class="ease__card"><h3>Only your trip</h3><p>Every journey is private, with dates, stays and pace chosen around you.</p><span class="ease__art"><img src="assets/images/doodles/card-yours.webp" width="640" height="640" alt="" loading="lazy"></span></li>
+                </ul>
+            </div>
+            <figure class="ease__photo"><img src="assets/images/isle-palm.webp" width="800" height="1067" alt="A palm tree and a thatched umbrella on a white beach" loading="lazy"></figure>
+        </div>
+    </section>
+
+    <!-- ========== Destinations ========== -->
+    <section data-flyby class="places" id="destinations">
+        <div class="wrap has-doodle">
+            <img class="doodle doodle--signpost" src="assets/images/doodles/signpost.svg" width="220" height="240" alt="" loading="lazy">
+            <div class="head" data-reveal>
+                <div><h2>Places <em>worth the flight</em></h2><p class="lead">From island towns to old capitals, a few of the places we love to plan for.</p></div>
+                <a class="link" href="https://wanderlusttrail.co.in/trip">All destinations</a>
+            </div>
+            <div class="places__grid">
+                <a class="place frame" href="https://wanderlusttrail.co.in/destinations/uk-europe/">
+                    <img src="assets/images/dest-greece.webp" width="1100" height="1650" alt="White steps leading down to the blue sea in Santorini" loading="lazy">
+                    <span class="place__name">Santorini, Greece</span>
+                </a>
+                <a class="place frame" href="https://wanderlusttrail.co.in/destinations/asia/">
+                    <img src="assets/images/dest-japan.webp" width="1500" height="1001" alt="Two women in kimono on a lantern-lit street below a pagoda in Kyoto" loading="lazy">
+                    <span class="place__name">Kyoto, Japan</span>
+                </a>
+                <a class="place frame" href="https://wanderlusttrail.co.in/destinations/india/">
+                    <img src="assets/images/dest-india.webp" width="1100" height="729" alt="The Taj Mahal seen through a carved archway" loading="lazy">
+                    <span class="place__name">Agra, India</span>
+                </a>
+                <a class="place frame" href="https://wanderlusttrail.co.in/destinations/uk-europe/">
+                    <img src="assets/images/dest-italy.webp" width="900" height="1365" alt="A gondola near the Rialto Bridge in Venice" loading="lazy">
+                    <span class="place__name">Venice, Italy</span>
+                </a>
+                <a class="place frame" href="https://wanderlusttrail.co.in/destinations/island/">
+                    <img src="assets/images/dest-maldives.webp" width="900" height="1125" alt="Overwater villas curving across a turquoise lagoon" loading="lazy">
+                    <span class="place__name">Maldives</span>
+                </a>
+                <a class="place frame" href="https://wanderlusttrail.co.in/destinations/middle-east/">
+                    <img src="assets/images/jour-dubai.webp" width="600" height="400" alt="Dubai towers in a warm haze" loading="lazy">
+                    <span class="place__name">Dubai, UAE</span>
+                </a>
+                <a class="place frame" href="https://wanderlusttrail.co.in/destinations/uk-europe/">
+                    <img src="assets/images/jour-alps.webp" width="1300" height="867" alt="Lauterbrunnen village below a waterfall" loading="lazy">
+                    <span class="place__name">Swiss Alps</span>
+                </a>
+                <a class="place frame" href="https://wanderlusttrail.co.in/destinations/africa/">
+                    <img src="assets/images/gal-egypt.webp" width="1000" height="667" alt="The pyramids of Giza under a pale sky" loading="lazy">
+                    <span class="place__name">Giza, Egypt</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== Experiences ========== -->
+    <section class="moods torn-top torn-bottom" id="experiences">
+        <div class="wrap moods__grid">
+            <div>
+                <div data-reveal><h2>What kind of trip <em>is it?</em></h2><p class="lead">Pick the mood first. The route, the stays and the pace follow from there.</p></div>
+                <div class="moods__list">
+                    <div class="mood is-open"><h3><button type="button" aria-expanded="true" aria-controls="mood-1"><span class="mood__star" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 2.500 2.900 6.200 6.800.8-5 4.700 1.300 6.700-6-3.300-6 3.300 1.300-6.700-5-4.700 6.800-.8z"/></svg></span>Adventure</button></h3>
+                        <div class="mood__body" id="mood-1"><p>Trekking routes, glacier walks and long days outdoors, with good beds at the end of them. Tell us how hard you like to walk and we will set the route, the rest days and the guides to match.</p></div></div>
+                    <div class="mood"><h3><button type="button" aria-expanded="false" aria-controls="mood-2"><span class="mood__star" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 2.500 2.900 6.200 6.800.8-5 4.700 1.300 6.700-6-3.300-6 3.300 1.300-6.700-5-4.700 6.800-.8z"/></svg></span>Luxury escapes</button></h3>
+                        <div class="mood__body" id="mood-2"><p>Handpicked hotels, private transfers and the table with the view. We choose each stay for the trip, so the comfort feels personal and not just expensive.</p></div></div>
+                    <div class="mood"><h3><button type="button" aria-expanded="false" aria-controls="mood-3"><span class="mood__star" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 2.500 2.900 6.200 6.800.8-5 4.700 1.300 6.700-6-3.300-6 3.300 1.300-6.700-5-4.700 6.800-.8z"/></svg></span>Wildlife and safari</button></h3>
+                        <div class="mood__body" id="mood-3"><p>Early starts, open jeeps and guides who know where to wait. We plan the season and the lodges around the animals you most want to see.</p></div></div>
+                    <div class="mood"><h3><button type="button" aria-expanded="false" aria-controls="mood-4"><span class="mood__star" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 2.500 2.900 6.200 6.800.8-5 4.700 1.300 6.700-6-3.300-6 3.300 1.300-6.700-5-4.700 6.800-.8z"/></svg></span>Culture</button></h3>
+                        <div class="mood__body" id="mood-4"><p>Temples, old towns and local kitchens, at a pace that lets you take them in. Go with a guide, wander on your own, or do a little of both.</p></div></div>
+                    <div class="mood"><h3><button type="button" aria-expanded="false" aria-controls="mood-5"><span class="mood__star" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 2.500 2.900 6.200 6.800.8-5 4.700 1.300 6.700-6-3.300-6 3.300 1.300-6.700-5-4.700 6.800-.8z"/></svg></span>Beach holidays</button></h3>
+                        <div class="mood__body" id="mood-5"><p>Quiet coasts and island stays, with as much or as little to do as you like. Add a boat day or a second island, or keep the whole week empty.</p></div></div>
+                    <div class="mood"><h3><button type="button" aria-expanded="false" aria-controls="mood-6"><span class="mood__star" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 2.500 2.900 6.200 6.800.8-5 4.700 1.300 6.700-6-3.300-6 3.300 1.300-6.700-5-4.700 6.800-.8z"/></svg></span>Mountains</button></h3>
+                        <div class="mood__body" id="mood-6"><p>Scenic trains, high villages and clear air, in summer or in snow. We join up the trains, passes and stays, so all you have to do is look out of the window.</p></div></div>
+                </div>
+            </div>
+            <div class="moods__stage"><div class="moods__photos frame">
+                <img class="is-active" src="assets/images/exp-adventure.webp" width="1300" height="867" alt="Two hikers on a trail towards snowy peaks" loading="lazy">
+                <img src="assets/images/exp-luxury.webp" width="1300" height="867" alt="Sun loungers beside a hotel pool at dusk" loading="lazy">
+                <img src="assets/images/exp-wildlife.webp" width="1300" height="869" alt="A safari jeep in tall grass at sunset" loading="lazy">
+                <img src="assets/images/exp-culture.webp" width="1100" height="1460" alt="A tiered Balinese temple reflected in a lake" loading="lazy">
+                <img src="assets/images/exp-beach.webp" width="1300" height="864" alt="Waves on an empty beach at sunrise" loading="lazy">
+                <img src="assets/images/exp-mountain.webp" width="1300" height="867" alt="Green alpine pasture and a lake below snowy mountains" loading="lazy">
+            </div></div>
+        </div>
+    </section>
+
+    <!-- ========== Packages: names, durations and prices are from the current website ========== -->
+    <section class="tours" id="packages">
+        <div class="wrap has-doodle">
+            <img class="doodle doodle--paperplane" src="assets/images/doodles/paperplane.svg" width="330" height="170" alt="" loading="lazy">
+        </div>
+        <div class="wrap head" data-reveal>
+            <div><h2>Trips ready to <em>make your own</em></h2><p class="lead">Start with one of these routes, then change the dates, stays and stops to suit you.</p></div>
+            <div class="arrows">
+                <button type="button" class="tours__prev" aria-label="Previous packages"><svg width="20" height="14" aria-hidden="true"><path d="M19 7H1m6-6L1 7l6 6"/></svg></button>
+                <button type="button" class="tours__next" aria-label="More packages"><svg width="20" height="14" aria-hidden="true"><path d="M1 7h18m-6-6 6 6-6 6"/></svg></button>
+            </div>
+        </div>
+        <div class="swiper tours__slider">
+        <ul class="swiper-wrapper">
+            <li class="swiper-slide tour"><a href="https://wanderlusttrail.co.in/trip/go-greece/">
+                <span class="frame"><img src="assets/images/pkg-greece.webp" width="900" height="624" alt="White houses of Oia at dusk" loading="lazy"></span>
+                <span class="tour__meta"><span>7 days, 6 nights</span><span>Greece</span></span>
+                <strong>Go Greece</strong><span class="tour__text">Island towns, blue domes and slow evenings by the Aegean.</span>
+                <span class="tour__foot"><span>From <b>₹70,000</b></span><span class="link">Explore package</span></span></a></li>
+            <li class="swiper-slide tour"><a href="https://wanderlusttrail.co.in/trip/discover-iceland/">
+                <span class="frame"><img src="assets/images/pkg-iceland.webp" width="900" height="506" alt="Rock spires over a green valley in Iceland" loading="lazy"></span>
+                <span class="tour__meta"><span>6 days, 5 nights</span><span>Iceland</span></span>
+                <strong>Discover Iceland</strong><span class="tour__text">Waterfalls, black sand and valleys that look unfinished.</span>
+                <span class="tour__foot"><span>From <b>₹1,30,000</b></span><span class="link">Explore package</span></span></a></li>
+            <li class="swiper-slide tour"><a href="https://wanderlusttrail.co.in/trip/unexplored-italy/">
+                <span class="frame"><img src="assets/images/pkg-italy.webp" width="900" height="1355" alt="Colourful houses on a cliff above the sea at Manarola" loading="lazy"></span>
+                <span class="tour__meta"><span>9 days, 8 nights</span><span>Italy</span></span>
+                <strong>Unexplored Italy</strong><span class="tour__text">Cliff villages and coastal paths beyond the usual three cities.</span>
+                <span class="tour__foot"><span>From <b>₹1,70,000</b></span><span class="link">Explore package</span></span></a></li>
+            <li class="swiper-slide tour"><a href="https://wanderlusttrail.co.in/trip/enchanting-kerala/">
+                <span class="frame"><img src="assets/images/pkg-kerala.webp" width="900" height="506" alt="A houseboat on the palm-lined Kerala backwaters" loading="lazy"></span>
+                <span class="tour__meta"><span>7 days, 6 nights</span><span>India</span></span>
+                <strong>Enchanting Kerala</strong><span class="tour__text">Tea hills, spice gardens and a night on the backwaters.</span>
+                <span class="tour__foot"><span>From <b>₹28,000</b></span><span class="link">Explore package</span></span></a></li>
+            <li class="swiper-slide tour"><a href="https://wanderlusttrail.co.in/trip/norway-highlights/">
+                <span class="frame"><img src="assets/images/pkg-norway.webp" width="900" height="600" alt="A Norwegian flag above the hills at sunset" loading="lazy"></span>
+                <span class="tour__meta"><span>8 days, 7 nights</span><span>Norway</span></span>
+                <strong>Norway Highlights</strong><span class="tour__text">Fjords, mountain roads and sunsets that take their time.</span>
+                <span class="tour__foot"><span>From <b>₹1,90,000</b></span><span class="link">Explore package</span></span></a></li>
+            <li class="swiper-slide tour"><a href="https://wanderlusttrail.co.in/trip/youth-special-paris-with-amsterdam-2/">
+                <span class="frame"><img src="assets/images/pkg-paris.webp" width="900" height="598" alt="The Eiffel Tower across the Seine at dusk" loading="lazy"></span>
+                <span class="tour__meta"><span>7 days</span><span>France, Netherlands</span></span>
+                <strong>Paris with Amsterdam</strong><span class="tour__text">Two easy cities in one week, made for younger travellers.</span>
+                <span class="tour__foot"><span>From <b>₹90,000</b></span><span class="link">Explore package</span></span></a></li>
+        </ul>
+        </div>
+    </section>
+
+    <!-- ========== Film: to use another video, replace assets/video/film.mp4 and film-m.mp4 ========== -->
+    <section data-flyby class="film" id="film">
+        <div class="wrap has-doodle">
+            <img class="doodle doodle--camera" src="assets/images/doodles/camera.svg" width="260" height="210" alt="" loading="lazy">
+            <img class="cloud cloud--cloud" src="assets/images/shapes/cloud.webp" width="446" height="373" alt="" loading="lazy">
+            <div class="film__head" data-reveal>
+                <h2>Moments that <em>stay with you</em></h2>
+                <p class="lead">Lakes, islands, wild plains and quiet coasts, all in under half a minute.</p>
+            </div>
+            <div class="film__stage frame">
+                <video muted loop playsinline preload="none" poster="assets/images/film.webp" width="1280" height="720" aria-label="A short film of lakes, mountains, islands, a safari and a beach"></video>
+                <button class="film__toggle" type="button">Play</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== Trending destinations: chosen by hand, update as demand changes ========== -->
+    <section class="trending wrap has-doodle" id="trending">
+        <img class="doodle doodle--monument" src="assets/images/doodles/monument.svg" width="320" height="220" alt="" loading="lazy">
+        <div class="head" data-reveal>
+            <div><h2>Trending <em>destinations</em></h2><p class="lead">Six places on many wish lists right now, each easy to shape into a private trip.</p></div>
+            <a class="link" href="https://wanderlusttrail.co.in/trip">See all trips</a>
+        </div>
+        <div class="trending__grid">
+            <a class="trend frame" href="https://wanderlusttrail.co.in/destinations/asia/">
+                <img src="assets/images/gal-vietnam.webp" width="1300" height="867" alt="Boats among limestone islands in Ha Long Bay" loading="lazy">
+                <span class="trend__text"><strong>Vietnam</strong>Limestone bays and old streets</span>
+                <svg width="20" height="14" aria-hidden="true"><path d="M1 7h18m-6-6 6 6-6 6"/></svg>
+            </a>
+            <a class="trend frame" href="https://wanderlusttrail.co.in/destinations/asia/">
+                <img src="assets/images/exp-culture.webp" width="1100" height="1460" alt="A tiered Balinese temple reflected in a lake" loading="lazy">
+                <span class="trend__text"><strong>Bali</strong>Lake temples and green hills</span>
+                <svg width="20" height="14" aria-hidden="true"><path d="M1 7h18m-6-6 6 6-6 6"/></svg>
+            </a>
+            <a class="trend frame" href="https://wanderlusttrail.co.in/destinations/asia/">
+                <img src="assets/images/gal-temple.webp" width="1000" height="667" alt="Golden temple roofs in Thailand" loading="lazy">
+                <span class="trend__text"><strong>Thailand</strong>Golden temples and warm evenings</span>
+                <svg width="20" height="14" aria-hidden="true"><path d="M1 7h18m-6-6 6 6-6 6"/></svg>
+            </a>
+            <a class="trend frame" href="https://wanderlusttrail.co.in/destinations/india/">
+                <img src="assets/images/gal-jaipur.webp" width="1100" height="733" alt="Decorated horses in front of the Hawa Mahal" loading="lazy">
+                <span class="trend__text"><strong>Jaipur</strong>Pink palaces and busy bazaars</span>
+                <svg width="20" height="14" aria-hidden="true"><path d="M1 7h18m-6-6 6 6-6 6"/></svg>
+            </a>
+            <a class="trend frame" href="https://wanderlusttrail.co.in/destinations/uk-europe/">
+                <img src="assets/images/pkg-iceland.webp" width="900" height="506" alt="Rock spires over a green valley in Iceland" loading="lazy">
+                <span class="trend__text"><strong>Iceland</strong>Black sand, moss and waterfalls</span>
+                <svg width="20" height="14" aria-hidden="true"><path d="M1 7h18m-6-6 6 6-6 6"/></svg>
+            </a>
+            <a class="trend frame" href="https://wanderlusttrail.co.in/destinations/uk-europe/">
+                <img src="assets/images/pkg-paris.webp" width="900" height="598" alt="The Eiffel Tower across the Seine at dusk" loading="lazy">
+                <span class="trend__text"><strong>Paris</strong>Riverside walks and late dinners</span>
+                <svg width="20" height="14" aria-hidden="true"><path d="M1 7h18m-6-6 6 6-6 6"/></svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- ========== Banners: photos are assets/images/banner-*.webp, 1920 x 900 ========== -->
+    <section class="banners wrap" aria-label="Trip ideas">
+        <div class="swiper banners__slider"><div class="swiper-wrapper">
+            <div class="swiper-slide banner">
+                <img src="assets/images/banner-flight.webp" width="1920" height="900" alt="An aeroplane wing above sunlit clouds" loading="lazy">
+                <div class="banner__copy"><h2>Window seat, <em>sorted</em></h2><p>Flights, transfers and stays arranged in one place, so you only have to pack.</p><a class="btn btn--light" href="#enquiry">Plan your trip</a></div>
+            </div>
+            <div class="swiper-slide banner">
+                <img src="assets/images/banner-maldives.webp" width="1920" height="900" alt="Overwater villas on a turquoise lagoon in the Maldives" loading="lazy">
+                <div class="banner__copy"><h2>Wake up <em>over the water</em></h2><p>Island stays with slow mornings, clear lagoons and nothing on the schedule.</p><a class="btn btn--light" href="https://wanderlusttrail.co.in/destinations/island/">See island trips</a></div>
+            </div>
+            <div class="swiper-slide banner">
+                <img src="assets/images/banner-canada.webp" width="1920" height="900" alt="A wide valley of pine forest below snowy mountains" loading="lazy">
+                <div class="banner__copy"><h2>Go where the road <em>gets quiet</em></h2><p>Big valleys, long drives and mountain air across America and Canada.</p><a class="btn btn--light" href="https://wanderlusttrail.co.in/destinations/america-canada/">See the region</a></div>
+            </div>
+        </div>
+            <div class="arrows">
+                <button type="button" class="banners__prev" aria-label="Previous banner"><svg width="20" height="14" aria-hidden="true"><path d="M19 7H1m6-6L1 7l6 6"/></svg></button>
+                <button type="button" class="banners__next" aria-label="Next banner"><svg width="20" height="14" aria-hidden="true"><path d="M1 7h18m-6-6 6 6-6 6"/></svg></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== Why us ========== -->
+    <section class="why" id="why">
+        <div class="wrap why__grid">
+            <figure class="why__photo frame" data-parallax><img src="assets/images/enquiry.webp" width="1300" height="866" alt="A lone acacia tree on the savannah at sunset" loading="lazy"></figure>
+            <div>
+                <div data-reveal><h2>One team, from the first call to <em>the flight home</em></h2><p class="lead">The people who plan your trip are the same people who pick up when you call.</p></div>
+                <ul class="why__list">
+                    <li data-reveal><h3>Planned personally</h3><p>Your route, your pace and your budget, shaped with you.</p></li>
+                    <li data-reveal><h3>Carefully chosen stays</h3><p>Hotels and experiences picked to suit the trip, not to fill a list.</p></li>
+                    <li data-reveal><h3>Paperwork, sorted</h3><p>Flights, transfers and bookings arranged in one place.</p></li>
+                    <li data-reveal><h3>Support while you travel</h3><p>Someone who knows your itinerary, a phone call away.</p></li>
+                </ul>
+            </div>
+        </div>
+        <div class="wrap badges" data-reveal>
+            <p>Certified by tourism boards worldwide</p>
+            <ul>
+                <li><img src="assets/images/badges/canada-spc.webp" height="200" alt="Canada Specialist Program" loading="lazy"></li>
+                <li><img src="assets/images/badges/aussie-specialist-program.webp" height="200" alt="Aussie Specialist" loading="lazy"></li>
+                <li><img src="assets/images/badges/certified-alaska.webp" height="200" alt="Certified Alaska Travel Specialist" loading="lazy"></li>
+                <li><img src="assets/images/badges/japan.webp" height="200" alt="Japan Travel Specialist" loading="lazy"></li>
+                <li><img src="assets/images/badges/iceland-pic.webp" height="200" alt="Inspired by Iceland Certified Specialist" loading="lazy"></li>
+                <li><img src="assets/images/badges/spian-program.webp" height="200" alt="Spain Specialist Program" loading="lazy"></li>
+                <li><img src="assets/images/badges/south-africa-spec.webp" height="200" alt="Certified South African Specialist" loading="lazy"></li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ========== Islands: the text stays put while the two photo columns drift in opposite directions ========== -->
+    <section class="isles" id="islands">
+        <div class="isles__stage">
+            <div class="isles__col isles__col--left">
+                <span class="frame"><img src="assets/images/exp-luxury.webp" width="1300" height="867" alt="Sun loungers beside a hotel pool at dusk" loading="lazy"></span>
+                <span class="frame"><img src="assets/images/isle-atoll.webp" width="800" height="1067" alt="A villa on stilts at the end of a white sandbank" loading="lazy"></span>
+                <span class="frame"><img src="assets/images/gal-river.webp" width="900" height="1089" alt="A small boat on a jungle river lined with palms" loading="lazy"></span>
+                <span class="frame"><img src="assets/images/exp-beach.webp" width="1300" height="864" alt="Waves on an empty beach at sunrise" loading="lazy"></span>
+                <span class="frame"><img src="assets/images/dest-maldives.webp" width="900" height="1125" alt="Overwater villas curving across a turquoise lagoon" loading="lazy"></span>
+            </div>
+            <div class="isles__copy">
+                <div class="isles__lines"><!-- script.js moves to the next text as the page scrolls -->
+                    <div class="isles__line"><h2 class="isles__title">One quiet island, <em>many ways to unwind</em></h2><p class="lead">Snorkel before breakfast, nap by the pool or stay out until the stars are up. We plan island stays around the way you like to rest.</p></div>
+                    <div class="isles__line" aria-hidden="true" hidden><p class="isles__title">Arrive by seaplane, <em>forget the time</em></p><p class="lead">A short flight over the reef, a jetty and nobody waiting for you to be anywhere. We join up the transfers.</p></div>
+                    <div class="isles__line" aria-hidden="true" hidden><p class="isles__title">Sleep above the sea, <em>wake to the light</em></p><p class="lead">A villa on stilts, a garden pool or a room behind the palms. Tell us which one sounds like you.</p></div>
+                </div>
+                <a class="isles__link" href="https://wanderlusttrail.co.in/destinations/island/">See island trips <svg width="20" height="14" aria-hidden="true"><path d="M1 7h18m-6-6 6 6-6 6"/></svg></a>
+            </div>
+            <div class="isles__col isles__col--right">
+                <span class="frame"><img src="assets/images/isle-pool.webp" width="800" height="1067" alt="A garden pool below green limestone hills" loading="lazy"></span>
+                <span class="frame"><img src="assets/images/isle-palm.webp" width="800" height="1067" alt="A palm tree and a thatched umbrella on a white beach" loading="lazy"></span>
+                <span class="frame"><img src="assets/images/banner-maldives.webp" width="1920" height="900" alt="A ring of overwater villas on a calm lagoon" loading="lazy"></span>
+                <span class="frame"><img src="assets/images/isle-seaplane.webp" width="800" height="1067" alt="A seaplane beside a palm-covered island" loading="lazy"></span>
+                <span class="frame"><img src="assets/images/gal-vietnam.webp" width="1300" height="867" alt="Boats among limestone islands in Ha Long Bay" loading="lazy"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== Deals: prices match the Packages section, keep both in step ========== -->
+    <section class="deals wrap has-doodle" id="deals">
+        <img class="doodle doodle--balloon" src="assets/images/doodles/balloon.svg" width="220" height="300" alt="" loading="lazy">
+        <div data-reveal>
+            <h2>Big views, <em>smaller budgets</em></h2>
+            <p class="lead">Our two lowest-priced trips, still planned privately around you.</p>
+        </div>
+        <div class="deals__grid">
+            <a class="deal frame" href="https://wanderlusttrail.co.in/trip/enchanting-kerala/">
+                <img src="assets/images/pkg-kerala.webp" width="900" height="506" alt="A houseboat on the palm-lined Kerala backwaters" loading="lazy">
+                <span class="deal__tag">7 days, 6 nights in India</span>
+                <span class="deal__body">
+                    <span><strong>Slow down in Kerala</strong><span class="deal__note">Dates and stays planned around you</span></span>
+                    <span class="deal__price">Starting from <b>₹28,000</b></span>
+                </span>
+            </a>
+            <a class="deal frame" href="https://wanderlusttrail.co.in/trip/go-greece/">
+                <img src="assets/images/dest-greece.webp" width="1100" height="1650" alt="White steps leading down to the blue sea in Santorini" loading="lazy">
+                <span class="deal__tag">7 days, 6 nights in Greece</span>
+                <span class="deal__body">
+                    <span><strong>Island days in Greece</strong><span class="deal__note">Dates and stays planned around you</span></span>
+                    <span class="deal__price">Starting from <b>₹70,000</b></span>
+                </span>
+            </a>
+        </div>
+    </section>
+
+    <!-- ========== How it works ========== -->
+    <section data-flyby class="steps" id="how-it-works">
+        <div class="wrap has-doodle">
+            <img class="doodle doodle--peaks" src="assets/images/doodles/peaks.svg" width="400" height="220" alt="" loading="lazy">
+            <div data-reveal>
+                <h2>From first idea to <em>boarding pass</em></h2>
+                <p class="lead">Four simple steps, with one team beside you through all of them.</p>
+            </div>
+            <ol class="steps__list">
+                <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 6h22v16H14l-6 5v-5H5zM11 12h10M11 16h6"/></svg><h3>Tell us the idea</h3><p>A place, a month or just a mood. Send the form or give us a call.</p></li>
+                <li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="8" cy="24" r="3"/><circle cx="24" cy="8" r="3"/><path d="M11 24h9a4 4 0 0 0 0-8h-8a4 4 0 0 1 0-8h9"/></svg><h3>We draft the route</h3><p>You get a day-by-day plan with stays and transfers, shaped to your budget.</p></li>
+                <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 10h14M24 10h4M4 22h4M14 22h14"/><circle cx="21" cy="10" r="3"/><circle cx="11" cy="22" r="3"/></svg><h3>You change anything</h3><p>Swap a hotel, add a day or slow it down until it feels right.</p></li>
+                <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 11h22v16H5zM12 11V6h8v5M11 11v16M21 11v16"/></svg><h3>Pack and go</h3><p>We arrange the bookings, and stay a phone call away while you travel.</p></li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- ========== Cinematic CTA: the photo opens up from inside the word ========== -->
+    <section class="cinema">
+        <div class="cinema__stage">
+            <picture>
+                <source media="(max-width: 600px)" srcset="assets/images/cta-alps-m.webp">
+                <img src="assets/images/cta-alps.webp" width="2200" height="1467" alt="Alpine peaks above a sea of clouds at sunrise" loading="lazy">
+            </picture>
+            <img class="cloud cloud--cloud-wide" src="assets/images/shapes/cloud-wide.webp" width="993" height="227" alt="" loading="lazy">
+            <img class="cloud cloud--cloud-soft" src="assets/images/shapes/cloud-soft.webp" width="371" height="271" alt="" loading="lazy" data-from="-60">
+            <div class="cinema__mask" aria-hidden="true">Wander</div>
+            <div class="cinema__copy">
+                <h2>Somewhere out there is <em>your view</em></h2><p class="lead">Tell us what you want to see and we will plan the way there.</p>
+                <a class="btn btn--light" href="#enquiry">Plan your journey</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== Upcoming: prices match the Packages section, keep both in step ========== -->
+    <section class="upcoming" id="upcoming">
+        <div class="wrap upcoming__grid has-doodle">
+            <img class="doodle doodle--compass" src="assets/images/doodles/compass.svg" width="220" height="240" alt="" loading="lazy">
+            <div class="upcoming__intro" data-reveal>
+                <div><h2>Upcoming adventures <em>you can’t miss</em></h2><p class="lead">Pick a route, choose your dates and we will plan the rest around you.</p></div>
+                <div class="arrows">
+                    <button type="button" class="upcoming__prev" aria-label="Previous adventures"><svg width="20" height="14" aria-hidden="true"><path d="M19 7H1m6-6L1 7l6 6"/></svg></button>
+                    <button type="button" class="upcoming__next" aria-label="More adventures"><svg width="20" height="14" aria-hidden="true"><path d="M1 7h18m-6-6 6 6-6 6"/></svg></button>
+                </div>
+            </div>
+            <div class="swiper upcoming__slider"><div class="swiper-wrapper">
+                <a class="swiper-slide adventure frame" href="https://wanderlusttrail.co.in/trip/discover-iceland/">
+                    <img src="assets/images/about-canyon.webp" width="1000" height="1500" alt="A river winding through a deep, mossy canyon in Iceland" loading="lazy">
+                    <span class="deal__tag">Iceland</span>
+                    <span class="adventure__text"><strong>Starting at ₹1,30,000</strong><span>6 days, 5 nights</span><span class="story__more">Learn more <svg width="20" height="14" aria-hidden="true"><path d="M1 7h18m-6-6 6 6-6 6"/></svg></span></span>
+                </a>
+                <a class="swiper-slide adventure frame" href="https://wanderlusttrail.co.in/trip/unexplored-italy/">
+                    <img src="assets/images/pkg-italy.webp" width="900" height="1355" alt="Colourful houses on a cliff above the sea at Manarola" loading="lazy">
+                    <span class="deal__tag">Manarola, Italy</span>
+                    <span class="adventure__text"><strong>Starting at ₹1,70,000</strong><span>9 days, 8 nights</span><span class="story__more">Learn more <svg width="20" height="14" aria-hidden="true"><path d="M1 7h18m-6-6 6 6-6 6"/></svg></span></span>
+                </a>
+                <a class="swiper-slide adventure frame" href="https://wanderlusttrail.co.in/trip/norway-highlights/">
+                    <img src="assets/images/pkg-norway.webp" width="900" height="600" alt="A Norwegian flag above the hills at sunset" loading="lazy">
+                    <span class="deal__tag">Norway</span>
+                    <span class="adventure__text"><strong>Starting at ₹1,90,000</strong><span>8 days, 7 nights</span><span class="story__more">Learn more <svg width="20" height="14" aria-hidden="true"><path d="M1 7h18m-6-6 6 6-6 6"/></svg></span></span>
+                </a>
+                <a class="swiper-slide adventure frame" href="https://wanderlusttrail.co.in/trip/youth-special-paris-with-amsterdam-2/">
+                    <img src="assets/images/pkg-paris.webp" width="900" height="598" alt="The Eiffel Tower across the Seine at dusk" loading="lazy">
+                    <span class="deal__tag">Paris and Amsterdam</span>
+                    <span class="adventure__text"><strong>Starting at ₹90,000</strong><span>7 days</span><span class="story__more">Learn more <svg width="20" height="14" aria-hidden="true"><path d="M1 7h18m-6-6 6 6-6 6"/></svg></span></span>
+                </a>
+            </div></div>
+        </div>
+    </section>
+
+    <!-- ========== Gallery ========== -->
+    <section class="gallery" id="gallery">
+        <div class="gallery__stage wrap">
+            <div class="gallery__head" data-reveal>
+                <div><h2>Seen <em>along the way</em></h2><p class="lead">Rivers, temples, old cities and night skies from around the world.</p></div>
+                <div class="gallery__progress" aria-hidden="true"><span><b>1</b> / 6</span><i></i></div>
+            </div>
+            <div class="gallery__track">
+                <figure class="frame"><img src="assets/images/way-vietnam.webp" width="1600" height="900" alt="Boats among limestone islands in Ha Long Bay" loading="lazy"><figcaption><span>Vietnam</span><strong>Slow boats through Ha Long Bay</strong></figcaption></figure>
+                <figure class="frame"><img src="assets/images/way-river.webp" width="1600" height="900" alt="A small boat on a jungle river lined with palms" loading="lazy"><figcaption><span>Tropics</span><strong>A palm river, by boat</strong></figcaption></figure>
+                <figure class="frame"><img src="assets/images/way-jaipur.webp" width="1600" height="900" alt="Decorated horses in front of the Hawa Mahal" loading="lazy"><figcaption><span>Jaipur, India</span><strong>Morning at the Hawa Mahal</strong></figcaption></figure>
+                <figure class="frame"><img src="assets/images/way-egypt.webp" width="1600" height="900" alt="The pyramids of Giza under a pale sky" loading="lazy"><figcaption><span>Giza, Egypt</span><strong>First light on the pyramids</strong></figcaption></figure>
+                <figure class="frame"><img src="assets/images/way-temple.webp" width="1600" height="900" alt="Golden temple roofs in Thailand" loading="lazy"><figcaption><span>Thailand</span><strong>Among the golden temples</strong></figcaption></figure>
+                <figure class="frame"><img src="assets/images/way-aurora.webp" width="1600" height="900" alt="Green and purple northern lights over snow" loading="lazy"><figcaption><span>Arctic skies</span><strong>Waiting up for the northern lights</strong></figcaption></figure>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== Call to action ========== -->
+    <section class="invite" id="talk-to-us">
+        <div class="wrap">
+            <div class="invite__panel" data-reveal>
+                <div class="invite__copy">
+                    <h2>Got a place in mind? Let’s <em>plan it together.</em></h2>
+                    <p class="lead">Tell us where and when. We will call you back and start shaping the route.</p>
+                    <div class="invite__actions">
+                        <a class="btn btn--light" href="#enquiry">Plan your trip</a>
+                        <a class="btn btn--outline" href="tel:+919716480021">Call +91 97164 80021</a>
+                    </div>
+                </div>
+                <div class="invite__photo"><img src="assets/images/hero-lake.webp" width="2000" height="1333" alt="The bow of a wooden boat on a green mountain lake" loading="lazy"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== Reviews: real ones, shortened from wanderlusttrail.co.in/customer-feedback ========== -->
+    <section class="voices" id="stories">
+        <div class="wrap voices__top">
+            <div class="voices__copy">
+                <p class="voices__tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12z"/></svg>What our travellers say</p>
+                <h2>Stories that <em>come back</em> with every journey</h2>
+                <div class="voices__actions">
+                    <a class="btn voices__cta" href="#enquiry">Plan a trip like theirs<span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12 12 2M4 2h8v8"/></svg></span></a>
+                    <a class="link" href="https://wanderlusttrail.co.in/customer-feedback/">Read all reviews</a>
+                    <button class="voices__pause" type="button" aria-label="Pause the moving reviews"><svg width="14" height="16" viewBox="0 0 14 16" fill="currentColor" aria-hidden="true"><path class="is-pause" d="M1 0h4v16H1zM9 0h4v16H9z"/><path class="is-play" d="M1 0l13 8-13 8z"/></svg></button>
+                </div>
+                <a class="voices__proof" href="#why">
+                    <img src="assets/images/badges/aussie-specialist-program.webp" width="200" height="200" alt="" loading="lazy"><img src="assets/images/badges/japan.webp" width="200" height="200" alt="" loading="lazy"><img src="assets/images/badges/certified-alaska.webp" width="200" height="200" alt="" loading="lazy">
+                    <span><b>Certified specialists</b>Trained by tourism boards worldwide</span>
+                </a>
+            </div>
+        </div>
+        <div class="wrap voices__cols">
+            <div class="voices__col"><div class="voices__track">
+                    <figure class="story-card"><figcaption><img src="assets/images/reviews/satya-priya-yadav.webp" width="160" height="160" alt="" loading="lazy"><span><b>Satya Priya Yadav</b>Europe</span></figcaption><blockquote>All our questions were answered in a timely manner. Their expert knowledge really aided us in planning our trip.</blockquote></figure>
+                    <figure class="story-card"><figcaption><img src="assets/images/reviews/suraj-kumar.webp" width="160" height="160" alt="" loading="lazy"><span><b>Suraj Kumar</b>Northern lights trip</span></figcaption><blockquote>It was indeed surreal to start 2023 by watching northern lights from high up in the sky!</blockquote></figure>
+                    <figure class="story-card"><figcaption><img src="assets/images/reviews/rajiv-kumar-saxena.webp" width="160" height="160" alt="" loading="lazy"><span><b>Rajiv Kumar Saxena</b>Safari trip</span></figcaption><blockquote>Their support was available throughout. The hotels provided were very good in all aspects. Lot of vegetarian food options were available.</blockquote></figure>
+            </div></div>
+            <div class="voices__col"><div class="voices__track">
+                    <figure class="story-card"><figcaption><img src="assets/images/reviews/prateek-sharma.webp" width="160" height="160" alt="" loading="lazy"><span><b>Prateek Sharma</b>South Africa</span></figcaption><blockquote>We were given a separate vehicle which was the highlight of our trip. The cruise was awesome, breathtaking.</blockquote></figure>
+                    <figure class="story-card"><figcaption><img src="assets/images/reviews/jolly-saxena.webp" width="160" height="160" alt="" loading="lazy"><span><b>Jolly Saxena</b>Australia</span></figcaption><blockquote>Very happy with Wanderlust Trail for making our plan for the trip to Australia happen so easily and smoothly...</blockquote></figure>
+                    <figure class="story-card"><figcaption><img src="assets/images/reviews/vaibhav-sharma.webp" width="160" height="160" alt="" loading="lazy"><span><b>Vaibhav Sharma</b>Dubai</span></figcaption><blockquote>Liked their range of youth packages and adventure options suggested in Dubai.</blockquote></figure>
+            </div></div>
+            <div class="voices__col"><div class="voices__track">
+                    <figure class="story-card"><figcaption><img src="assets/images/reviews/sankalp-kumar.webp" width="160" height="160" alt="" loading="lazy"><span><b>Sankalp Kumar</b>Honeymoon</span></figcaption><blockquote>We were able to relax and fully enjoy the wonderful places.</blockquote></figure>
+                    <figure class="story-card"><figcaption><img src="assets/images/reviews/dr-kushagra.webp" width="160" height="160" alt="" loading="lazy"><span><b>Dr. Kushagra</b></span></figcaption><blockquote>Trip was smooth; everything was as per the itinerary, cabs were on time, and we didn’t have to worry for anything.</blockquote></figure>
+                    <figure class="story-card"><figcaption><img src="assets/images/reviews/amita-mitra.webp" width="160" height="160" alt="" loading="lazy"><span><b>Amita Mitra</b></span></figcaption><blockquote>From hotel to transportation services were superb. Thanks for your well co-ordinated tour.</blockquote></figure>
+            </div></div>
+        </div>
+    </section>
+
+    <!-- ========== Journal: PLACEHOLDER ARTICLES, add real links and dates ========== -->
+    <section class="journal wrap" id="journal">
+        <div class="journal__grid">
+            <div class="journal__main">
+                <div data-reveal>
+                    <p class="journal__label">From the journal</p>
+                    <h2>New places and <em>honest travel notes</em></h2>
+                    <p class="lead">Practical notes on where to go, when to go and what to skip.</p>
+                </div>
+                <article class="story story--lead" data-reveal>
+                    <div class="frame"><img src="assets/images/jour-alps.webp" width="1300" height="867" alt="Lauterbrunnen village below a waterfall" loading="lazy"></div>
+                    <div><p class="story__meta">Guides</p><h3><a href="#enquiry">A slow week in the Swiss valleys</a></h3><p class="story__text">Where to stay, which trains to take and why you should skip one famous peak.</p><span class="story__more" aria-hidden="true">Ask us about this <svg width="20" height="14"><path d="M1 7h18m-6-6 6 6-6 6"/></svg></span></div>
+                </article>
+            </div>
+            <div class="journal__list">
+                <article class="story" data-reveal>
+                    <div class="frame"><img src="assets/images/jour-aurora.webp" width="600" height="400" alt="Green and purple northern lights over snow" loading="lazy"></div>
+                    <div><p class="story__meta">Seasons</p><h3><a href="#enquiry">When to go for the northern lights</a></h3><p class="story__text">Which months give you dark skies, and how many nights to allow.</p><span class="story__more" aria-hidden="true">Ask us about this <svg width="20" height="14"><path d="M1 7h18m-6-6 6 6-6 6"/></svg></span></div>
+                </article>
+                <article class="story" data-reveal>
+                    <div class="frame"><img src="assets/images/jour-dubai.webp" width="600" height="400" alt="Dubai towers in a warm haze" loading="lazy"></div>
+                    <div><p class="story__meta">City breaks</p><h3><a href="#enquiry">Dubai in four days, with children</a></h3><p class="story__text">A gentle plan with early starts, cool afternoons and time to rest.</p><span class="story__more" aria-hidden="true">Ask us about this <svg width="20" height="14"><path d="M1 7h18m-6-6 6 6-6 6"/></svg></span></div>
+                </article>
+                <article class="story" data-reveal>
+                    <div class="frame"><img src="assets/images/jour-taj.webp" width="600" height="400" alt="The Taj Mahal and its reflecting pool" loading="lazy"></div>
+                    <div><p class="story__meta">India</p><h3><a href="#enquiry">Seeing the Taj without the crowds</a></h3><p class="story__text">When to arrive, where to stand and what else to see in Agra.</p><span class="story__more" aria-hidden="true">Ask us about this <svg width="20" height="14"><path d="M1 7h18m-6-6 6 6-6 6"/></svg></span></div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FAQ ========== -->
+    <section data-flyby class="faq" id="faq">
+        <div class="wrap faq__grid">
+            <div data-reveal>
+                <h2>Good to know <em>before you go</em></h2>
+                <p class="lead">Quick answers to what most travellers ask us first.</p>
+            </div>
+            <div class="faq__list">
+                <details name="faq"><summary>Are these group tours?</summary><p>No. Every trip is private, so you travel only with the people you choose: as a couple, a family or a group of friends.</p></details>
+                <details name="faq"><summary>Can I change a package?</summary><p>Yes. The packages are starting points. Dates, hotels, stops and pace can all be changed before you book.</p></details>
+                <details name="faq"><summary>What does the price include?</summary><p>Our trips are planned as all-inclusive journeys. What is covered depends on the route and dates, so ask for the full list with your quote.</p></details>
+                <details name="faq"><summary>Can you arrange flights and transfers?</summary><p>Yes. Flights, transfers and bookings are arranged in one place.</p></details>
+                <details name="faq"><summary>Who do I call during the trip?</summary><p>Our team, who will know your itinerary. Call <a href="tel:+919716480021">+91 97164 80021</a> or <a href="tel:+917838990464">+91 78389 90464</a>.</p></details>
+                <details name="faq"><summary>How do I start?</summary><p>Fill in the <a href="#enquiry">enquiry form</a> or write to <a href="mailto:sales@wanderlusttrail.co.in">sales@wanderlusttrail.co.in</a>, and we will call you back.</p></details>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== Enquiry ========== -->
+    <section class="enquiry torn-top" id="enquiry">
+        <div class="wrap enquiry__grid has-doodle">
+            <img class="doodle doodle--sailboat" src="assets/images/doodles/sailboat.svg" width="300" height="220" alt="" loading="lazy">
+            <div class="enquiry__intro">
+                <div><h2>Where shall we <em>start?</em></h2><p class="lead">Share a few details and we will call you back to talk it through.</p></div>
+                <div class="enquiry__contact">
+                    <p>Rather talk now?</p>
+                    <a class="enquiry__phone" href="tel:+919716480021">+91 97164 80021</a>
+                    <a href="mailto:sales@wanderlusttrail.co.in">sales@wanderlusttrail.co.in</a>
+                </div>
+            </div>
+            <form class="enquiry__form">
+                <h3>Tell us about your trip</h3>
+                <div class="enquiry__row">
+                    <input name="Name" placeholder="Your name" aria-label="Your name" autocomplete="name" required>
+                    <input name="Phone" type="tel" placeholder="Phone number" aria-label="Phone number" autocomplete="tel" required>
+                </div>
+                <input name="Email" type="email" placeholder="Email" aria-label="Email" autocomplete="email" required>
+                <textarea name="Trip" rows="5" placeholder="Where, when and how many of you" aria-label="Where, when and how many of you"></textarea>
+                <button class="btn" type="submit">Send enquiry</button>
+            </form>
+        </div>
+    </section>
+</main>
+
+<!-- ========== Footer ========== -->
+<footer class="footer">
+    <picture class="footer__photo">
+        <source media="(max-width: 600px)" srcset="assets/images/footer-beach-m.webp">
+        <img src="assets/images/footer-beach.webp" width="2000" height="1331" alt="" loading="lazy">
+    </picture>
+
+    <form class="newsletter wrap">
+        <h2>Travel ideas, straight <span>to <em>your inbox</em></span></h2>
+        <div><input name="Email" type="email" placeholder="Your email address" aria-label="Email address" autocomplete="email" required><button type="submit">Subscribe</button></div>
+        <p>New places and trip ideas, now and then.</p>
+    </form>
+
+    <div class="wrap footer__grid">
+        <div class="footer__brand">
+            <img src="assets/images/logo-light.png" width="838" height="316" alt="Wanderlust Trail" loading="lazy">
+            <p>Private, custom-planned trips, put together in Faridabad and taken all over the world.</p>
+            <div class="footer__chips">
+                <a href="https://wanderlusttrail.co.in/destinations/india/"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path fill="#ff9933" d="M0 0h22v7.4H0z"/><path fill="#fff" d="M0 7.3h22v7.4H0z"/><path fill="#138808" d="M0 14.7h22V22H0z"/><circle cx="11" cy="11" r="2.6" fill="none" stroke="#000080"/></svg>India</a>
+                <a href="https://wanderlusttrail.co.in/destinations/asia/"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path fill="#fff" d="M0 0h22v22H0z"/><circle cx="11" cy="11" r="5" fill="#bc002d"/></svg>Japan</a>
+                <a href="https://wanderlusttrail.co.in/destinations/uk-europe/"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path fill="#009246" d="M0 0h8v22H0z"/><path fill="#fff" d="M7.3 0h7.4v22H7.3z"/><path fill="#ce2b37" d="M14.7 0H22v22h-7.3z"/></svg>Italy</a>
+                <a href="https://wanderlusttrail.co.in/destinations/island/"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path fill="#d21034" d="M0 0h22v22H0z"/><path fill="#007e3a" d="M4 6h14v10H4z"/><path fill="#fff" d="M13 7.6a3.5 3.5 0 1 0 0 6.8 4.2 4.2 0 0 1 0-6.8z"/></svg>Maldives</a>
+                <a href="https://wanderlusttrail.co.in/destinations/uk-europe/"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path fill="#02529c" d="M0 0h22v22H0z"/><path fill="#fff" d="M5.5 0h6v22h-6zM0 8h22v6H0z"/><path fill="#dc1e35" d="M7 0h3v22H7zM0 9.5h22v3H0z"/></svg>Iceland</a>
+                <a href="https://wanderlusttrail.co.in/destinations/middle-east/"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path fill="#00732f" d="M0 0h22v7.4H0z"/><path fill="#fff" d="M0 7.3h22v7.4H0z"/><path fill="#000" d="M0 14.7h22V22H0z"/><path fill="#f00" d="M0 0h7v22H0z"/></svg>UAE</a>
+                <a class="footer__all" href="https://wanderlusttrail.co.in/trip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>View all destinations</a>
+            </div>
+        </div>
+        <nav aria-label="Footer">
+            <h2>Explore</h2>
+            <a href="#destinations">Destinations</a><a href="#experiences">Experiences</a><a href="#packages">Packages</a><a href="#journal">Journal</a><a href="https://wanderlusttrail.co.in/about-us/">About us</a><a href="https://wanderlusttrail.co.in/customer-feedback/">Reviews</a>
+        </nav>
+        <nav aria-label="Regions">
+            <h2>Regions</h2>
+            <a href="https://wanderlusttrail.co.in/destinations/uk-europe/">UK &amp; Europe</a><a href="https://wanderlusttrail.co.in/destinations/asia/">Asia</a><a href="https://wanderlusttrail.co.in/destinations/middle-east/">Middle East</a><a href="https://wanderlusttrail.co.in/destinations/africa/">Africa</a><a href="https://wanderlusttrail.co.in/destinations/australia/">Australia</a><a href="https://wanderlusttrail.co.in/destinations/america-canada/">America &amp; Canada</a>
+        </nav>
+        <address>
+            <h2>Contact</h2>
+            <p>D2, Plot No. 5B, Sector 15A,<br>Faridabad, Haryana 121007</p>
+            <a href="tel:+919716480021">+91 97164 80021</a><a href="tel:+917838990464">+91 78389 90464</a><a href="mailto:sales@wanderlusttrail.co.in">sales@wanderlusttrail.co.in</a>
+        </address>
+    </div>
+
+    <div class="wrap footer__legal">
+        <p><span>© <span id="year">2026</span> Wanderlust Trail</span> <a href="https://wanderlusttrail.co.in/privacy-policy">Privacy statement</a></p>
+        <div class="footer__icons">
+            <!-- Social links: add the official profile URLs here once confirmed, same markup as below -->
+            <a href="tel:+919716480021" aria-label="Call us"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.100 2h3a2 2 0 0 1 2 1.700c.1 1 .4 1.900.7 2.800a2 2 0 0 1-.5 2.100L8.100 9.900a16 16 0 0 0 6 6l1.300-1.300a2 2 0 0 1 2.100-.4c.9.3 1.800.6 2.800.7a2 2 0 0 1 1.700 2z"/></svg></a>
+            <a href="mailto:sales@wanderlusttrail.co.in" aria-label="Email us"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a>
+        </div>
+    </div>
+</footer>
+
+<div class="mobile-bar">
+    <a class="btn btn--quiet" href="tel:+919716480021">Call us</a>
+    <a class="btn" href="#enquiry">Plan your trip</a>
+</div>
+</body>
+</html>

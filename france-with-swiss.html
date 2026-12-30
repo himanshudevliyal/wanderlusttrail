@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Panoramic France with Swiss, 7 days: Paris and Interlaken | Wanderlust Trail</title>
+    <meta name="description" content="A 7-day France and Switzerland trip from ₹1,40,000 per adult: Paris, the Eiffel Tower and a Seine cruise, then Interlaken, Glacier 3000 and Mt Jungfrau.">
+    <link rel="icon" href="assets/images/pin.png">
+    <link rel="preload" as="image" href="assets/images/trip/france-hero.webp" media="(min-width: 701px)" fetchpriority="high">
+    <link rel="preload" as="image" href="assets/images/trip/france-hero-m.webp" media="(max-width: 700px)" fetchpriority="high">
+    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/Inter-latin.woff2" crossorigin>
+    <link rel="stylesheet" href="assets/css/swiper-bundle.min.css">
+    <link rel="stylesheet" href="assets/css/fancybox.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="trip.css">
+    <script src="assets/js/gsap.min.js" defer></script>
+    <script src="assets/js/ScrollTrigger.min.js" defer></script>
+    <script src="assets/js/lenis.min.js" defer></script>
+    <script src="assets/js/swiper-bundle.min.js" defer></script>
+    <script src="assets/js/fancybox.umd.js" defer></script>
+    <script src="trip.js" defer></script>
+    <script src="booking.js" defer></script>
+    <script src="motion.js" defer></script>
+</head>
+<body class="trip-page" data-trip="Panoramic France with Swiss" data-img="assets/images/trip/france-eiffel.webp" data-words="paris interlaken jungfrau glacier switzerland europe">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ========== Header ========== -->
+<header class="header">
+    <a class="header__logo" href="index.html"><img src="assets/images/logo.png" width="838" height="316" alt="Wanderlust Trail, home"></a>
+
+    <nav class="nav" id="nav" aria-label="Main">
+        <div class="nav__group">
+            <button class="nav__link nav__toggle" type="button" aria-expanded="false" aria-controls="regions">
+                Destinations
+                <svg width="12" height="8" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m1 1 5 5 5-5"/></svg>
+            </button>
+            <div class="nav__menu" id="regions" hidden>
+                <a href="https://wanderlusttrail.co.in/destinations/uk-europe/">UK &amp; Europe</a>
+                <a href="https://wanderlusttrail.co.in/destinations/america-canada/">America &amp; Canada</a>
+                <a href="https://wanderlusttrail.co.in/destinations/asia/">Asia</a>
+                <a href="https://wanderlusttrail.co.in/destinations/middle-east/">Middle East</a>
+                <a href="https://wanderlusttrail.co.in/destinations/india/">India</a>
+                <a href="https://wanderlusttrail.co.in/destinations/africa/">Africa</a>
+                <a href="https://wanderlusttrail.co.in/destinations/australia/">Australia</a>
+                <a href="https://wanderlusttrail.co.in/destinations/south-america/">South America</a>
+                <a href="https://wanderlusttrail.co.in/destinations/island/">Islands</a>
+                <a href="https://wanderlusttrail.co.in/destinations/antarctica/">Antarctica</a>
+            </div>
+        </div>
+        <a class="nav__link" href="index.html#experiences">Experiences</a>
+        <a class="nav__link" href="index.html#packages">Packages</a>
+        <a class="nav__link" href="index.html#about">About</a>
+        <a class="nav__link" href="index.html#journal">Journal</a>
+    </nav>
+
+    <div class="header__side">
+        <button class="header__search" type="button" aria-haspopup="dialog" aria-label="Search trips"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search trips</span></button>
+        <a class="btn header__cta" href="#enquiry">Plan your trip</a>
+    </div>
+    <button class="header__burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">
+        <svg width="24" height="16" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 2h24M0 14h24"/></svg>
+    </button>
+</header>
+
+<!-- Search: script.js fills the results from the destinations and packages on this page -->
+<dialog class="search" aria-label="Search trips">
+    <form class="search__bar" role="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input type="text" inputmode="search" enterkeyhint="search" placeholder="Try Greece, Kerala or Asia" aria-label="Search destinations and packages" autocomplete="off">
+        <button type="button" class="search__close">Close</button>
+    </form>
+    <p class="search__status" role="status"></p>
+    <ul class="search__results"></ul>
+</dialog>
+
+<main id="main">
+
+    <!-- ========== Trip hero: the photo stays in place while the sheet below slides over it ========== -->
+    <div class="trip-stage">
+    <section class="trip-hero">
+        <div class="trip-hero__photo"><picture>
+            <source media="(max-width: 700px)" srcset="assets/images/trip/france-hero-m.webp">
+            <img src="assets/images/trip/france-hero.webp" width="2600" height="1728" alt="The Eiffel Tower beside the Seine under a pink evening sky" fetchpriority="high">
+        </picture></div>
+        <div class="trip-hero__copy">
+            <p class="trip-hero__tag">7 days, 6 nights</p>
+            <h1>Panoramic France <em>with Swiss</em></h1>
+            <p>Paris from the Eiffel Tower and the Seine, then a train to Interlaken and up into the high Alps.</p>
+        </div>
+        <div class="trip-hero__foot">
+            <nav class="trip-hero__path" aria-label="Breadcrumb"><a href="index.html">Home</a><a href="index.html#packages">Packages</a><span aria-current="page">Panoramic France with Swiss</span></nav>
+            <button class="btn btn--light trip-hero__photos" type="button" data-fancybox-delegate="france"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.500" cy="9.500" r="1.500"/><path d="m4 18 5.500-5 3.500 3 3-2.500 4.500 4"/></svg>See the photos</button>
+        </div>
+    </section>
+    <div class="trip-sheet">
+    <ul class="facts wrap">
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span><small>Length</small>7 days, 6 nights</span></li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.300 7-11.500A7 7 0 0 0 5 9.500C5 14.700 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span><small>Start and finish</small>Paris to Zurich</span></li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19V6M3 16h18v3M21 16v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="12" r="2"/></svg><span><small>Hotels</small>2 hotels, 3 nights each</span></li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 17l-2.500 4M15 17l2.500 4M9 14h.010M15 14h.010"/></svg><span><small>Paris to Interlaken</small>By train, about 5 hours</span></li>
+    </ul>
+
+    <!-- ========== Section links: stay on screen while reading ========== -->
+    <nav class="tabs" aria-label="On this page"><div class="tabs__bar">
+        <a href="#overview">Overview</a><a href="#itinerary">Itinerary</a><a href="#stays">Hotels</a><a href="#included">What’s included</a><a href="#photos">Photos</a><a href="#faq">Questions</a>
+    </div>
+        <div class="tabs__ask is-hidden"><p><b>₹1,40,000</b> per adult</p><a class="btn" href="#enquiry">Ask for this trip</a></div>
+    </nav>
+
+    <div class="wrap trip">
+        <div class="trip__main">
+
+            <!-- ========== Overview ========== -->
+            <section id="overview">
+                <h2>City of light, <em>then the Alps</em></h2>
+                <p class="trip__intro">France has some of the world’s most iconic landmarks, world-class art and architecture, and unbeatable food. Switzerland adds some of Europe’s most spectacular alpine scenery: the majestic Alps, placid lakes and quaint villages, with chocolate and cheese along the way.</p>
+                <ol class="route" aria-label="Route">
+                    <li><span class="route__photo"><img src="assets/images/trip/france-eiffel.webp" width="1200" height="800" alt="The Eiffel Tower under evening clouds"></span><b>Paris</b><span>3 nights, then 5 hours by train</span></li>
+                    <li><span class="route__photo"><img src="assets/images/jour-alps.webp" width="1200" height="800" alt="The Lauterbrunnen valley near Interlaken"></span><b>Interlaken</b><span>3 nights, then home from Zurich</span></li>
+                </ol>
+                <a class="link route__map" href="https://www.google.com/maps/dir/Paris,+France/Interlaken,+Switzerland/Zurich+Airport,+Switzerland/" target="_blank" rel="noopener">Open the route in Google Maps</a>
+                <ul class="points">
+                    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12z"/></svg>The Eiffel Tower, up to the 2nd level</li>
+                    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12z"/></svg>A guided city tour of Paris</li>
+                    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12z"/></svg>A cruise on the Seine River</li>
+                    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12z"/></svg>A free day in Paris, or Disneyland® Paris as an extra</li>
+                    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12z"/></svg>Glacier 3000 or Mt Schilthorn, whichever you prefer</li>
+                    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12z"/></svg>A full-day guided tour to Jungfraujoch, the top of Europe</li>
+                </ul>
+                <div class="about-place">
+                    <span class="frame"><img src="assets/images/trip/france-arc.webp" width="1200" height="800" alt="The Arc de Triomphe at night" loading="lazy"></span>
+                    <div>
+                        <h3>France</h3>
+                        <p>France entices people of all ages with some of the world’s most iconic landmarks, world-class art and architecture, sensational food, stunning beaches, glitzy ski resorts, beautiful countryside and a staggering amount of history.</p>
+                        <p>It is known as one of the world’s most romantic countries, and has been the most visited nation for the previous 20 years. There are a number of reasons behind this: wonderful locations, unbeatable French cuisine, art festivals, incredibly well-preserved architecture and exciting tourist attractions.</p>
+                        <p>With gorgeous cuisine, an amazing climate and some of the best culture and history in the world, it is no surprise that France is one of the most widely visited countries on the continent, and a popular choice for people looking to relocate overseas.</p>
+                    </div>
+                    <span class="frame"><img src="assets/images/trip/swiss-peak.webp" width="1200" height="800" alt="Snow-covered peaks in the Swiss Alps" loading="lazy"></span>
+                    <div>
+                        <h3>Switzerland</h3>
+                        <p>Switzerland is on the tourism map for many reasons, not just its famous cheese, chocolate and handcrafted watches. It has some of Europe’s most spectacular alpine scenery. The mountains offer excellent hiking in summer and perhaps the best skiing in the world in winter.</p>
+                        <p>Like other European countries, it has its own distinct charm. Amazing weather, the eye-catching scenery of the Alps, and small but nice things like the best cheeses, chocolates and watches are what make Switzerland and its people so intriguing.</p>
+                        <p>It is most famous for its ski resorts, and skiing here should be on everyone’s bucket list, but it is beautiful all year round. The majestic Alps, placid lakes, quaint villages, cosmopolitan cities and towering castles are just some of what it has to offer. Add some shopping, wine tasting, and delectable chocolates and cheeses, and it gets even better.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========== Itinerary ========== -->
+            <section id="itinerary">
+                <div class="head"><h2>Seven days, <em>one at a time</em></h2><button class="link days__all" type="button" aria-pressed="false">Open all days</button></div>
+                <ol class="days">
+                    <li class="day day--new"><details open>
+                        <summary><span class="day__no">Day <b>1</b></span><span class="day__title">Welcome to Paris<small>Night in Paris (CDG area)</small></span></summary>
+                        <div class="day__body has-photo">
+                            <div><p>A local representative meets you outside the airport and brings you to your hotel to check in.</p></div>
+                            <span class="frame"><img src="assets/images/trip/france-night.webp" width="600" height="400" alt="Paris at dusk with the Eiffel Tower lit up" loading="lazy"></span>
+                        </div>
+                    </details></li>
+                    <li class="day"><details>
+                        <summary><span class="day__no">Day <b>2</b></span><span class="day__title">Eiffel Tower, city tour and Seine cruise<small>Night in Paris</small></span></summary>
+                        <div class="day__body has-photo">
+                            <div><p>Start on the 2nd level of the Eiffel Tower. A guided tour then takes in the Alexander Bridge, the Arc de Triomphe, Concorde Square, the Opera House, Les Invalides and the Champs-Élysées. Afterwards, enjoy a cruise on the Seine River.</p><p class="day__note">Optional: an illumination tour of Paris by night.</p></div>
+                            <span class="frame"><img src="assets/images/trip/france-eiffel.webp" width="600" height="400" alt="The Eiffel Tower glowing under evening clouds" loading="lazy"></span>
+                        </div>
+                    </details></li>
+                    <li class="day"><details>
+                        <summary><span class="day__no">Day <b>3</b></span><span class="day__title">A free day in Paris<small>Night in Paris</small></span></summary>
+                        <div class="day__body has-photo">
+                            <div><p>The day is yours. Stay in the city, or choose one of the two outings below.</p><p class="day__note">Optional: Disneyland® Paris, or a shopping trip to La Vallée Village with transfers.</p></div>
+                            <span class="frame"><img src="assets/images/trip/france-louvre.webp" width="600" height="400" alt="The Louvre and its glass pyramid at dusk" loading="lazy"></span>
+                        </div>
+                    </details></li>
+                    <li class="day day--new"><details>
+                        <summary><span class="day__no">Day <b>4</b></span><span class="day__title">Paris to Interlaken by train<small>Night in Interlaken, breakfast included</small></span></summary>
+                        <div class="day__body">
+                            <div><p>After breakfast, check out and take the train to Interlaken, about 5 hours. The rest of the day is free.</p><p>Welcome to Interlaken, a Swiss town nestled between glacier-fed lakes. Exploring on the water, in the mountains or even in the air reveals a region rich in natural beauty, open to beginners and intrepid adventurers alike.</p><p class="day__note">You make your own way from Interlaken station to the hotel.</p></div>
+                        </div>
+                    </details></li>
+                    <li class="day"><details>
+                        <summary><span class="day__no">Day <b>5</b></span><span class="day__title">Glacier 3000<small>Night in Interlaken, breakfast included</small></span></summary>
+                        <div class="day__body has-photo">
+                            <div><p>Over 3,000 metres above sea level, Glacier 3000 offers stunning views and a wide range of activities for families and all ages.</p><p>Take the train to Gstaad, then the cable car from Col du Pillon to a summit station designed by the architect Mario Botta. At the top is a visual feast of over 24 mountain peaks, all above 4,000 metres, as far as the Jungfrau, the Matterhorn and even Mont Blanc.</p><p>If the activities leave you hungry, Restaurant Botta serves local cuisine with a view of the panorama. The souvenir shop has something to take home from the visit.</p><p class="day__note">Or visit Mt Schilthorn instead, for the world’s first revolving mountain-top restaurant, Piz Gloria. The views reach from the Bernese Alps and Mont Blanc to the Black Forest plains, and the Touristorama shows highlights of the James Bond film. Popular route: Interlaken, Lauterbrunnen, Stechelberg, Schilthorn.</p></div>
+                            <span class="frame"><img src="assets/images/jour-alps.webp" width="600" height="400" alt="Lauterbrunnen village below a waterfall, on the way to Schilthorn" loading="lazy"></span>
+                        </div>
+                    </details></li>
+                    <li class="day"><details>
+                        <summary><span class="day__no">Day <b>6</b></span><span class="day__title">Mt Jungfrau, the top of Europe<small>Night in Interlaken, breakfast included</small></span></summary>
+                        <div class="day__body has-photo">
+                            <div><p>A full-day guided tour from Interlaken. It begins with a coach journey to the mountain resort of Grindelwald. Board the cable car at the Grindelwald Terminal for a spectacular ride to the Eiger Glacier, then change to a cogwheel train up to Jungfraujoch.</p><p>At the top is a high-alpine wonderland of eternal ice, snow and rock. The Alpine Sensation adventure tour marks the 100th anniversary of the Jungfrau Railway. From the Sphinx Observation Terrace and Plateau, see snow-capped peaks, neighbouring countries and the Aletsch Glacier. Then walk the tunnels of the Ice Palace at the heart of the glacier. Restaurants are available for meals and refreshments.</p><p>On the way down, pass the holiday resort of Wengen and stop at Lauterbrunnen, where the coach waits to take you back to Interlaken.</p></div>
+                            <span class="frame"><img src="assets/images/trip/swiss-peak.webp" width="600" height="400" alt="Snow-covered peaks in the Swiss Alps" loading="lazy"></span>
+                        </div>
+                    </details></li>
+                    <li class="day day--new"><details>
+                        <summary><span class="day__no">Day <b>7</b></span><span class="day__title">Fly home from Zurich<small>Departure, breakfast included</small></span></summary>
+                        <div class="day__body">
+                            <div><p>After breakfast, check out and take the train to Zurich for your flight home.</p></div>
+                        </div>
+                    </details></li>
+                </ol>
+            </section>
+
+            <!-- ========== Hotels ========== -->
+            <section id="stays">
+                <h2>Where you <em>will sleep</em></h2>
+                <ul class="stays">
+                    <li><span>Paris</span><div><b>One of these hotels</b><ul class="stays__options"><li>Campanile Paris 14, Maine Montparnasse</li><li>Hotel Kyriad Paris Bercy Village</li><li>Hôtel Champerret-Elysées</li><li>Hôtel Splendor</li><li>Hotel Royal Opera</li><li>Timhotel Tour Montparnasse</li><li>Hotel Ariane Montparnasse</li></ul></div><small>3 nights</small></li>
+                    <li><span>Interlaken</span><b>Hotel Kerbs</b><small>3 nights</small></li>
+                </ul>
+                <p class="trip__note">Or a similar hotel, depending on your dates.</p>
+            </section>
+
+            <!-- ========== Included ========== -->
+            <section id="included">
+                <h2>What the price <em>covers</em></h2>
+                <div class="covers">
+                    <div class="covers__yes"><h3>Included</h3><ul>
+                        <li>Stays at the hotels listed, or similar</li>
+                        <li>Meals, as mentioned in the itinerary</li>
+                        <li>Transfers and surface transport in the itinerary</li>
+                        <li>Sightseeing and entrances in the itinerary</li>
+                        <li>Ticket taxes for the itinerary, as of 1 September 2022</li>
+                        <li>Medical insurance for the tour. Travellers over 60, or anyone extending the stay, pay extra</li>
+                    </ul></div>
+                    <div class="covers__no"><h3>Not included</h3><ul>
+                        <li>Return economy class airfare, as per the itinerary</li>
+                        <li>Taxes as applicable</li>
+                        <li>POE charges, porterage and passport charges</li>
+                        <li>Basic Travel Quota equal to USD 10,000</li>
+                        <li>The cost of changing from the group departure dates in the brochure</li>
+                        <li>Excursions, city sightseeing, entrance fees and local guides beyond those included</li>
+                        <li>Personal spending such as laundry, wines and mineral water, and food or drinks outside the set menus</li>
+                        <li>Extra tips for hotel waiters, drivers and porters</li>
+                        <li>Any rise in transport and land costs caused by exchange rates before departure</li>
+                    </ul></div>
+                </div>
+                <p class="trip__note">Meals are pre-set, without a choice of menu. The price can go up without notice if exchange rates change substantially before departure.</p>
+            </section>
+        </div>
+
+        <!-- ========== Price card ========== -->
+        <aside class="price" aria-label="Price and enquiry">
+            <p class="price__from"><b>₹1,40,000</b> per adult</p>
+            <p class="price__length">7 days, 6 nights</p>
+            <form class="price__form">
+                <label class="price__row">Travel month<select name="month"><option>Not sure yet</option></select></label>
+                <div class="price__row price__count"><span id="adults-label">Adults</span><div role="group" aria-labelledby="adults-label"><button type="button" data-step="-1" aria-label="One adult fewer">−</button><output data-min="1">2</output><button type="button" data-step="1" aria-label="One adult more">+</button></div></div>
+                <div class="price__row price__count"><span id="children-label">Children</span><div role="group" aria-labelledby="children-label"><button type="button" data-step="-1" aria-label="One child fewer">−</button><output data-min="0">0</output><button type="button" data-step="1" aria-label="One child more">+</button></div></div>
+                <button class="btn" type="submit">Ask for this trip</button>
+            </form>
+            <p class="price__call">Nothing to pay now. Or call us on <a href="tel:+919716480021">+91 97164 80021</a></p>
+        </aside>
+    </div>
+
+    <!-- ========== Photos ========== -->
+    <section class="shots" id="photos">
+        <div class="wrap">
+            <h2>Paris below, <em>peaks above</em></h2>
+            <div class="shots__grid">
+                <a class="frame" href="assets/images/trip/france-night.webp" data-fancybox="france" data-caption="Paris at dusk with the Eiffel Tower lit up"><img src="assets/images/trip/france-night.webp" width="1200" height="800" alt="Paris at dusk with the Eiffel Tower lit up" loading="lazy"></a>
+                <a class="frame" href="assets/images/trip/france-arc.webp" data-fancybox="france" data-caption="The Arc de Triomphe at night"><img src="assets/images/trip/france-arc.webp" width="1200" height="800" alt="The Arc de Triomphe at night" loading="lazy"></a>
+                <a class="frame" href="assets/images/trip/swiss-peak.webp" data-fancybox="france" data-caption="Snow-covered peaks in the Swiss Alps"><img src="assets/images/trip/swiss-peak.webp" width="1200" height="800" alt="Snow-covered peaks in the Swiss Alps" loading="lazy"></a>
+                <a class="frame" href="assets/images/trip/france-louvre.webp" data-fancybox="france" data-caption="The Louvre and its glass pyramid at dusk"><img src="assets/images/trip/france-louvre.webp" width="1200" height="800" alt="The Louvre and its glass pyramid at dusk" loading="lazy"></a>
+                <a class="frame" href="assets/images/jour-alps.webp" data-fancybox="france" data-caption="Lauterbrunnen village below a waterfall"><img src="assets/images/jour-alps.webp" width="1200" height="800" alt="Lauterbrunnen village below a waterfall" loading="lazy"></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== Questions ========== -->
+    <section data-flyby class="faq" id="faq">
+        <div class="wrap faq__grid">
+            <div data-reveal><h2>Before you book <em>this trip</em></h2><p class="lead">The things people usually ask about this trip.</p></div>
+            <div class="faq__list">
+                <details name="faq"><summary>Are flights part of the price?</summary><p>No. The return economy airfare is not included. Mention it in your enquiry if you need help with flights.</p></details>
+                <details name="faq"><summary>How do we get from Paris to Interlaken?</summary><p>By train on day 4, about 5 hours. From Interlaken station you make your own way to the hotel.</p></details>
+                <details name="faq"><summary>Is Disneyland® Paris included?</summary><p>It is optional. Day 3 is free, so you can add Disneyland® Paris or a shopping trip to La Vallée Village, at extra cost.</p></details>
+                <details name="faq"><summary>Do we visit both Glacier 3000 and Schilthorn?</summary><p>You choose one of them for day 5. Mt Jungfrau on day 6 is part of the plan either way.</p></details>
+                <details name="faq"><summary>Is insurance included?</summary><p>Medical insurance for the length of the tour is included. Travellers over 60, or anyone extending the stay, pay an additional charge.</p></details>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== More trips ========== -->
+    <section class="tours" id="more">
+        <div class="wrap head" data-reveal>
+            <div><h2>Still deciding? <em>Try these</em></h2></div>
+            <div class="arrows">
+                <button type="button" class="tours__prev" aria-label="Previous packages"><svg width="20" height="14" aria-hidden="true"><path d="M19 7H1m6-6L1 7l6 6"/></svg></button>
+                <button type="button" class="tours__next" aria-label="More packages"><svg width="20" height="14" aria-hidden="true"><path d="M1 7h18m-6-6 6 6-6 6"/></svg></button>
+            </div>
+        </div>
+        <div class="swiper tours__slider">
+        <ul class="swiper-wrapper">
+            <li class="swiper-slide tour"><a href="https://wanderlusttrail.co.in/trip/go-greece/">
+                <span class="frame"><img src="assets/images/pkg-greece.webp" width="900" height="624" alt="White houses of Oia at dusk" loading="lazy"></span>
+                <span class="tour__meta"><span>7 days, 6 nights</span><span>Greece</span></span>
+                <strong>Go Greece</strong><span class="tour__text">Island towns, blue domes and slow evenings by the Aegean.</span>
+                <span class="tour__foot"><span>From <b>₹70,000</b></span><span class="link">Explore package</span></span></a></li>
+            <li class="swiper-slide tour"><a href="https://wanderlusttrail.co.in/trip/discover-iceland/">
+                <span class="frame"><img src="assets/images/pkg-iceland.webp" width="900" height="506" alt="Rock spires over a green valley in Iceland" loading="lazy"></span>
+                <span class="tour__meta"><span>6 days, 5 nights</span><span>Iceland</span></span>
+                <strong>Discover Iceland</strong><span class="tour__text">Waterfalls, black sand and valleys that look unfinished.</span>
+                <span class="tour__foot"><span>From <b>₹1,30,000</b></span><span class="link">Explore package</span></span></a></li>
+            <li class="swiper-slide tour"><a href="https://wanderlusttrail.co.in/trip/unexplored-italy/">
+                <span class="frame"><img src="assets/images/pkg-italy.webp" width="900" height="1355" alt="Colourful houses on a cliff above the sea at Manarola" loading="lazy"></span>
+                <span class="tour__meta"><span>9 days, 8 nights</span><span>Italy</span></span>
+                <strong>Unexplored Italy</strong><span class="tour__text">Cliff villages and coastal paths beyond the usual three cities.</span>
+                <span class="tour__foot"><span>From <b>₹1,70,000</b></span><span class="link">Explore package</span></span></a></li>
+            <li class="swiper-slide tour"><a href="https://wanderlusttrail.co.in/trip/enchanting-kerala/">
+                <span class="frame"><img src="assets/images/pkg-kerala.webp" width="900" height="506" alt="A houseboat on the palm-lined Kerala backwaters" loading="lazy"></span>
+                <span class="tour__meta"><span>7 days, 6 nights</span><span>India</span></span>
+                <strong>Enchanting Kerala</strong><span class="tour__text">Tea hills, spice gardens and a night on the backwaters.</span>
+                <span class="tour__foot"><span>From <b>₹28,000</b></span><span class="link">Explore package</span></span></a></li>
+            <li class="swiper-slide tour"><a href="https://wanderlusttrail.co.in/trip/norway-highlights/">
+                <span class="frame"><img src="assets/images/pkg-norway.webp" width="900" height="600" alt="A Norwegian flag above the hills at sunset" loading="lazy"></span>
+                <span class="tour__meta"><span>8 days, 7 nights</span><span>Norway</span></span>
+                <strong>Norway Highlights</strong><span class="tour__text">Fjords, mountain roads and sunsets that take their time.</span>
+                <span class="tour__foot"><span>From <b>₹1,90,000</b></span><span class="link">Explore package</span></span></a></li>
+            <li class="swiper-slide tour"><a href="https://wanderlusttrail.co.in/trip/youth-special-paris-with-amsterdam-2/">
+                <span class="frame"><img src="assets/images/pkg-paris.webp" width="900" height="598" alt="The Eiffel Tower across the Seine at dusk" loading="lazy"></span>
+                <span class="tour__meta"><span>7 days</span><span>France, Netherlands</span></span>
+                <strong>Paris with Amsterdam</strong><span class="tour__text">Two easy cities in one week, made for younger travellers.</span>
+                <span class="tour__foot"><span>From <b>₹90,000</b></span><span class="link">Explore package</span></span></a></li>
+        </ul>
+        </div>
+    </section>
+
+    </div>
+    </div>
+
+    <!-- ========== Enquiry ========== -->
+    <section class="enquiry torn-top" id="enquiry">
+        <div class="wrap enquiry__grid has-doodle">
+            <img class="doodle doodle--sailboat" src="assets/images/doodles/sailboat.svg" width="300" height="220" alt="" loading="lazy">
+            <div class="enquiry__intro">
+                <div><h2>Ready for Paris <em>and the peaks?</em></h2><p class="lead">Tell us when you want to go and what you would change. We will call you back with dates and a final price.</p></div>
+                <div class="enquiry__contact">
+                    <p>Rather talk now?</p>
+                    <a class="enquiry__phone" href="tel:+919716480021">+91 97164 80021</a>
+                    <a href="mailto:sales@wanderlusttrail.co.in">sales@wanderlusttrail.co.in</a>
+                </div>
+            </div>
+            <form class="enquiry__form trip-form">
+                <h3>Send us your enquiry</h3>
+                <p class="trip-form__package">Package <b>Panoramic France with Swiss</b><input type="hidden" name="Package" value="Panoramic France with Swiss"></p>
+                <label>Your name *<input name="Name" autocomplete="name" maxlength="50" required></label>
+                <label>Your email *<input name="Email" type="email" autocomplete="email" required></label>
+                <label>Country *<select name="Country" autocomplete="country-name" required><option value="">Choose a country</option><option>Afghanistan</option><option>Åland Islands</option><option>Albania</option><option>Algeria</option><option>American Samoa</option><option>Andorra</option><option>Angola</option><option>Anguilla</option><option>Antarctica</option><option>Antigua and Barbuda</option><option>Argentina</option><option>Armenia</option><option>Aruba</option><option>Australia</option><option>Austria</option><option>Azerbaijan</option><option>Bahamas</option><option>Bahrain</option><option>Bangladesh</option><option>Barbados</option><option>Belarus</option><option>Belgium</option><option>Belau</option><option>Belize</option><option>Benin</option><option>Bermuda</option><option>Bhutan</option><option>Bolivia</option><option>Bonaire, Saint Eustatius and Saba</option><option>Bosnia and Herzegovina</option><option>Botswana</option><option>Bouvet Island</option><option>Brazil</option><option>British Indian Ocean Territory</option><option>Brunei</option><option>Bulgaria</option><option>Burkina Faso</option><option>Burundi</option><option>Cambodia</option><option>Cameroon</option><option>Canada</option><option>Cape Verde</option><option>Cayman Islands</option><option>Central African Republic</option><option>Chad</option><option>Chile</option><option>China</option><option>Christmas Island</option><option>Cocos (Keeling) Islands</option><option>Colombia</option><option>Comoros</option><option>Congo (Brazzaville)</option><option>Congo (Kinshasa)</option><option>Cook Islands</option><option>Costa Rica</option><option>Croatia</option><option>Cuba</option><option>Cura&ccedil;ao</option><option>Cyprus</option><option>Czech Republic</option><option>Denmark</option><option>Djibouti</option><option>Dominica</option><option>Dominican Republic</option><option>Ecuador</option><option>Egypt</option><option>El Salvador</option><option>Equatorial Guinea</option><option>Eritrea</option><option>Estonia</option><option>Ethiopia</option><option>Falkland Islands</option><option>Faroe Islands</option><option>Fiji</option><option>Finland</option><option>France</option><option>French Guiana</option><option>French Polynesia</option><option>French Southern Territories</option><option>Gabon</option><option>Gambia</option><option>Georgia</option><option>Germany</option><option>Ghana</option><option>Gibraltar</option><option>Greece</option><option>Greenland</option><option>Grenada</option><option>Guadeloupe</option><option>Guam</option><option>Guatemala</option><option>Guernsey</option><option>Guinea</option><option>Guinea-Bissau</option><option>Guyana</option><option>Haiti</option><option>Heard Island and McDonald Islands</option><option>Honduras</option><option>Hong Kong</option><option>Hungary</option><option>Iceland</option><option>India</option><option>Indonesia</option><option>Iran</option><option>Iraq</option><option>Ireland</option><option>Isle of Man</option><option>Israel</option><option>Italy</option><option>Ivory Coast</option><option>Jamaica</option><option>Japan</option><option>Jersey</option><option>Jordan</option><option>Kazakhstan</option><option>Kenya</option><option>Kiribati</option><option>Kuwait</option><option>Kyrgyzstan</option><option>Laos</option><option>Latvia</option><option>Lebanon</option><option>Lesotho</option><option>Liberia</option><option>Libya</option><option>Liechtenstein</option><option>Lithuania</option><option>Luxembourg</option><option>Macao</option><option>North Macedonia</option><option>Madagascar</option><option>Malawi</option><option>Malaysia</option><option>Maldives</option><option>Mali</option><option>Malta</option><option>Marshall Islands</option><option>Martinique</option><option>Mauritania</option><option>Mauritius</option><option>Mayotte</option><option>Mexico</option><option>Micronesia</option><option>Moldova</option><option>Monaco</option><option>Mongolia</option><option>Montenegro</option><option>Montserrat</option><option>Morocco</option><option>Mozambique</option><option>Myanmar</option><option>Namibia</option><option>Nauru</option><option>Nepal</option><option>Netherlands</option><option>New Caledonia</option><option>New Zealand</option><option>Nicaragua</option><option>Niger</option><option>Nigeria</option><option>Niue</option><option>Norfolk Island</option><option>Northern Mariana Islands</option><option>North Korea</option><option>Norway</option><option>Oman</option><option>Pakistan</option><option>Palestinian Territory</option><option>Panama</option><option>Papua New Guinea</option><option>Paraguay</option><option>Peru</option><option>Philippines</option><option>Pitcairn</option><option>Poland</option><option>Portugal</option><option>Puerto Rico</option><option>Qatar</option><option>Reunion</option><option>Romania</option><option>Russia</option><option>Rwanda</option><option>Saint Barth&eacute;lemy</option><option>Saint Helena</option><option>Saint Kitts and Nevis</option><option>Saint Lucia</option><option>Saint Martin (French part)</option><option>Saint Martin (Dutch part)</option><option>Saint Pierre and Miquelon</option><option>Saint Vincent and the Grenadines</option><option>San Marino</option><option>S&atilde;o Tom&eacute; and Pr&iacute;ncipe</option><option>Saudi Arabia</option><option>Senegal</option><option>Serbia</option><option>Seychelles</option><option>Sierra Leone</option><option>Singapore</option><option>Slovakia</option><option>Slovenia</option><option>Solomon Islands</option><option>Somalia</option><option>South Africa</option><option>South Georgia/Sandwich Islands</option><option>South Korea</option><option>South Sudan</option><option>Spain</option><option>Sri Lanka</option><option>Sudan</option><option>Suriname</option><option>Svalbard and Jan Mayen</option><option>Swaziland</option><option>Sweden</option><option>Switzerland</option><option>Syria</option><option>Taiwan</option><option>Tajikistan</option><option>Tanzania</option><option>Thailand</option><option>Timor-Leste</option><option>Togo</option><option>Tokelau</option><option>Tonga</option><option>Trinidad and Tobago</option><option>Tunisia</option><option>Turkey</option><option>Turkmenistan</option><option>Turks and Caicos Islands</option><option>Tuvalu</option><option>Uganda</option><option>Ukraine</option><option>United Arab Emirates</option><option>United Kingdom (UK)</option><option>United States (US)</option><option>United States (US) Minor Outlying Islands</option><option>Uruguay</option><option>Uzbekistan</option><option>Vanuatu</option><option>Vatican</option><option>Venezuela</option><option>Vietnam</option><option>Virgin Islands (British)</option><option>Virgin Islands (US)</option><option>Wallis and Futuna</option><option>Western Sahara</option><option>Samoa</option><option>Yemen</option><option>Zambia</option><option>Zimbabwe</option></select></label>
+                <label>Contact number *<input name="Contact number" type="tel" autocomplete="tel" maxlength="50" required></label>
+                <label>No. of adults *<input name="Adults" type="number" inputmode="numeric" min="1" max="99" value="2" required></label>
+                <label>No. of children<input name="Children" type="number" inputmode="numeric" min="0" max="99" value="0"></label>
+                <label class="is-wide">Enquiry subject *<input name="Subject" maxlength="80" value="Enquiry for Panoramic France with Swiss" required></label>
+                <label class="is-wide">Your message *<textarea name="Message" rows="4" placeholder="Your dates, and anything you would like to change" required></textarea></label>
+                <button class="btn is-wide" type="submit">Send enquiry</button>
+            </form>
+        </div>
+    </section>
+</main>
+
+<!-- ========== Footer ========== -->
+<footer class="footer">
+    <picture class="footer__photo">
+        <source media="(max-width: 600px)" srcset="assets/images/footer-beach-m.webp">
+        <img src="assets/images/footer-beach.webp" width="2000" height="1331" alt="" loading="lazy">
+    </picture>
+
+    <form class="newsletter wrap">
+        <h2>Travel ideas, straight <span>to <em>your inbox</em></span></h2>
+        <div><input name="Email" type="email" placeholder="Your email address" aria-label="Email address" autocomplete="email" required><button type="submit">Subscribe</button></div>
+        <p>New places and trip ideas, now and then.</p>
+    </form>
+
+    <div class="wrap footer__grid">
+        <div class="footer__brand">
+            <img src="assets/images/logo-light.png" width="838" height="316" alt="Wanderlust Trail" loading="lazy">
+            <p>Private, custom-planned trips, put together in Faridabad and taken all over the world.</p>
+            <div class="footer__chips">
+                <a href="https://wanderlusttrail.co.in/destinations/india/"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path fill="#ff9933" d="M0 0h22v7.4H0z"/><path fill="#fff" d="M0 7.3h22v7.4H0z"/><path fill="#138808" d="M0 14.7h22V22H0z"/><circle cx="11" cy="11" r="2.6" fill="none" stroke="#000080"/></svg>India</a>
+                <a href="https://wanderlusttrail.co.in/destinations/asia/"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path fill="#fff" d="M0 0h22v22H0z"/><circle cx="11" cy="11" r="5" fill="#bc002d"/></svg>Japan</a>
+                <a href="https://wanderlusttrail.co.in/destinations/uk-europe/"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path fill="#009246" d="M0 0h8v22H0z"/><path fill="#fff" d="M7.3 0h7.4v22H7.3z"/><path fill="#ce2b37" d="M14.7 0H22v22h-7.3z"/></svg>Italy</a>
+                <a href="https://wanderlusttrail.co.in/destinations/island/"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path fill="#d21034" d="M0 0h22v22H0z"/><path fill="#007e3a" d="M4 6h14v10H4z"/><path fill="#fff" d="M13 7.6a3.5 3.5 0 1 0 0 6.8 4.2 4.2 0 0 1 0-6.8z"/></svg>Maldives</a>
+                <a href="https://wanderlusttrail.co.in/destinations/uk-europe/"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path fill="#02529c" d="M0 0h22v22H0z"/><path fill="#fff" d="M5.5 0h6v22h-6zM0 8h22v6H0z"/><path fill="#dc1e35" d="M7 0h3v22H7zM0 9.5h22v3H0z"/></svg>Iceland</a>
+                <a href="https://wanderlusttrail.co.in/destinations/middle-east/"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path fill="#00732f" d="M0 0h22v7.4H0z"/><path fill="#fff" d="M0 7.3h22v7.4H0z"/><path fill="#000" d="M0 14.7h22V22H0z"/><path fill="#f00" d="M0 0h7v22H0z"/></svg>UAE</a>
+                <a class="footer__all" href="https://wanderlusttrail.co.in/trip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>View all destinations</a>
+            </div>
+        </div>
+        <nav aria-label="Footer">
+            <h2>Explore</h2>
+            <a href="index.html#destinations">Destinations</a><a href="index.html#experiences">Experiences</a><a href="index.html#packages">Packages</a><a href="index.html#journal">Journal</a><a href="https://wanderlusttrail.co.in/about-us/">About us</a><a href="https://wanderlusttrail.co.in/customer-feedback/">Reviews</a>
+        </nav>
+        <nav aria-label="Regions">
+            <h2>Regions</h2>
+            <a href="https://wanderlusttrail.co.in/destinations/uk-europe/">UK &amp; Europe</a><a href="https://wanderlusttrail.co.in/destinations/asia/">Asia</a><a href="https://wanderlusttrail.co.in/destinations/middle-east/">Middle East</a><a href="https://wanderlusttrail.co.in/destinations/africa/">Africa</a><a href="https://wanderlusttrail.co.in/destinations/australia/">Australia</a><a href="https://wanderlusttrail.co.in/destinations/america-canada/">America &amp; Canada</a>
+        </nav>
+        <address>
+            <h2>Contact</h2>
+            <p>D2, Plot No. 5B, Sector 15A,<br>Faridabad, Haryana 121007</p>
+            <a href="tel:+919716480021">+91 97164 80021</a><a href="tel:+917838990464">+91 78389 90464</a><a href="mailto:sales@wanderlusttrail.co.in">sales@wanderlusttrail.co.in</a>
+        </address>
+    </div>
+
+    <div class="wrap footer__legal">
+        <p><span>© <span id="year">2026</span> Wanderlust Trail</span> <a href="https://wanderlusttrail.co.in/privacy-policy">Privacy statement</a></p>
+        <div class="footer__icons">
+            <!-- Social links: add the official profile URLs here once confirmed, same markup as below -->
+            <a href="tel:+919716480021" aria-label="Call us"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.100 2h3a2 2 0 0 1 2 1.700c.1 1 .4 1.900.7 2.800a2 2 0 0 1-.5 2.100L8.100 9.900a16 16 0 0 0 6 6l1.300-1.300a2 2 0 0 1 2.100-.4c.9.3 1.800.6 2.800.7a2 2 0 0 1 1.700 2z"/></svg></a>
+            <a href="mailto:sales@wanderlusttrail.co.in" aria-label="Email us"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a>
+        </div>
+    </div>
+</footer>
+
+<div class="mobile-bar">
+    <p class="mobile-bar__price"><small>From</small>₹1,40,000</p>
+    <a class="btn" href="#enquiry">Ask for this trip</a>
+</div>
+</body>
+</html>
