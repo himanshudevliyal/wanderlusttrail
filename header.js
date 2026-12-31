@@ -1,4 +1,4 @@
-/* Shared by the trip pages, the trip list and the destinations page: header, menus, search, smooth scrolling and forms. Loads before trip.js and trips.js. */
+/* Shared by every page except the home page: header, menus, search, smooth scrolling and forms. Loads before trip.js and trips.js. */
 const $ = (s, root = document) => root.querySelector(s);
 const $$ = (s, root = document) => [...root.querySelectorAll(s)];
 const trip = document.body.dataset; // on a trip page: name, picture and search words of that trip
@@ -59,12 +59,13 @@ const searchItems = [
     ...(trip.trip ? [{ href: location.pathname, title: trip.trip, note: 'Package, this page', img: trip.img, words: trip.words }] : []),
     ...$$('.tour a').map((a) => ({ href: a.href, title: $('strong', a).textContent, note: `Package, ${$('.tour__meta', a).firstElementChild.textContent}, ${$('.tour__foot span', a).textContent.replace('From', 'from')}`, img: $('img', a).getAttribute('src'), words: a.textContent })),
     ...$$('.dir li a').map((a) => ({ href: a.href, title: $('b', a).textContent, note: `Package, ${$('span', a).textContent}`, words: $('summary b', a.closest('.dir__row')).textContent })),
+    ...(typeof POSTS === 'undefined' ? [] : POSTS).map((p) => ({ href: `blog-post.html?post=${p.slug}`, title: p.title, note: `Article, ${p.topic}`, img: `assets/images/${p.img}`, words: p.text })),
     ...$$('.nav__region').map((a) => ({ href: a.href, title: $('b', a).textContent, note: 'Region', img: $('img', a).getAttribute('src'), words: $('small', a).textContent })),
 ].map((item) => ({ ...item, text: ` ${item.title} ${item.words}`.toLowerCase().replace(/[^a-z0-9]+/g, ' ') }));
 function showResults() {
     const words = searchInput.value.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
     const found = searchItems.filter((item) => words.every((word) => item.text.includes(` ${word}`))).slice(0, words.length ? 12 : 5);
-    $('.search__status').textContent = !words.length ? 'Popular packages'
+    $('.search__status').textContent = !words.length ? (typeof POSTS === 'undefined' ? 'Popular packages' : 'From the journal')
         : found.length ? `${found.length} ${found.length === 1 ? 'result' : 'results'}`
         : 'Nothing found. Try a country or region, or send us an enquiry.';
     $('.search__results').replaceChildren(...found.map((item) => {
@@ -117,7 +118,7 @@ function mailForm(form, subject) {
 mailForm($('.newsletter'), () => 'Newsletter sign-up');
 $('#year').textContent = new Date().getFullYear();
 
-/* ---------- Trip list and destinations: title, enquiry form and phone bar ---------- */
+/* ---------- Pages with a photo title: title, enquiry form and phone bar ---------- */
 if ($('.list-hero')) {
     $$('.dir__row').forEach((row) => row.addEventListener('toggle', () => window.ScrollTrigger?.refresh())); // the page got longer or shorter
     const form = $('.enquiry__form');

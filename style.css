@@ -548,11 +548,14 @@ section.torn-bottom { padding-bottom: calc(var(--space) + 1.5rem + clamp(2rem, 4
 .film .cloud { top: -4.5rem; right: var(--gutter); width: 15rem; }
 .cinema .cloud--cloud-wide { left: -5%; bottom: 4%; width: 70%; max-width: none; }
 .cinema .cloud--cloud-soft { top: 14%; right: 6%; width: 22rem; opacity: .7; }
-/* Plane that climbs across a section from bottom left to top right; motion.js adds it to every [data-flyby] section */
-[data-flyby] { position: relative; isolation: isolate; }
+/* Things that cross a section: motion.js adds the plane to every [data-flyby], float.js a balloon or a traveller to every [data-float] */
+:is([data-flyby], [data-float]) { position: relative; isolation: isolate; }
 .flyby { position: absolute; inset: 0; z-index: 5; overflow: hidden; pointer-events: none; }
 .flyby > * { position: absolute; left: 0; top: 0; }
 .flyby img { width: clamp(8.5rem, 17vw, 16rem); max-width: none; height: auto; visibility: hidden; will-change: transform; filter: drop-shadow(0 2rem 1rem #09362826); }
+.flyby--balloon img { width: clamp(5.5rem, 16vw, 15rem); }
+.flyby--traveller img { width: clamp(5rem, 14vw, 13rem); }
+.cinema .flyby { z-index: auto; }
 .fx-word { display: inline-block; white-space: nowrap; }
 .fx-letter { display: inline-block; }
 
@@ -867,6 +870,7 @@ section.torn-bottom { padding-bottom: calc(var(--space) + 1.5rem + clamp(2rem, 4
 .journal__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 3vw, 3rem); }
 .journal__main { display: flex; flex-direction: column; gap: 2.5rem; }
 .journal__label { margin-bottom: .5rem; color: var(--_themes---colors--text-muted); }
+.journal__all { display: inline-block; margin-top: 1.25rem; }
 .journal__list { display: grid; align-content: space-between; gap: 2rem; }
 .story { position: relative; display: grid; grid-template-columns: 5fr 6fr; gap: 1.5rem; align-items: center; }
 .story .frame { aspect-ratio: 5 / 4; }

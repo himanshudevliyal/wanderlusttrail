@@ -24,6 +24,7 @@
     <script src="assets/js/swiper-bundle.min.js" defer></script>
     <script src="script.js" defer></script>
     <script src="motion.js" defer></script>
+    <script src="float.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -56,7 +57,7 @@
         <a class="nav__link" href="trips.html">Packages</a>
         <a class="nav__link" href="france-with-swiss.html">France &amp; Swiss</a>
         <a class="nav__link" href="#about">About</a>
-        <a class="nav__link" href="#journal" style="--n: 5">Journal</a>
+        <a class="nav__link" href="blog.html" style="--n: 5">Journal</a>
     </nav>
 
     <div class="header__side">
@@ -334,7 +335,7 @@
     </section>
 
     <!-- ========== Trending destinations: chosen by hand, update as demand changes ========== -->
-    <section class="trending wrap has-doodle" id="trending">
+    <section data-float="traveller" data-path=".96 .7" class="trending wrap has-doodle" id="trending">
         <img class="doodle doodle--monument" src="assets/images/doodles/monument.svg" width="320" height="220" alt="" loading="lazy">
         <div class="head" data-reveal>
             <div><h2>Trending <em>destinations</em></h2><p class="lead">Six places on many wish lists right now, each easy to shape into a private trip.</p></div>
@@ -398,7 +399,7 @@
     </section>
 
     <!-- ========== Why us ========== -->
-    <section class="why" id="why">
+    <section data-float="traveller" data-path=".1 .24" class="why" id="why">
         <div class="wrap why__grid">
             <figure class="why__photo frame" data-parallax><img src="assets/images/enquiry.webp" width="1300" height="866" alt="A lone acacia tree on the savannah at sunset" loading="lazy"></figure>
             <div>
@@ -454,7 +455,7 @@
     </section>
 
     <!-- ========== Deals: prices match the Packages section, keep both in step ========== -->
-    <section class="deals wrap has-doodle" id="deals">
+    <section data-float="balloon" data-path=".64 .72" class="deals wrap has-doodle" id="deals">
         <img class="doodle doodle--balloon" src="assets/images/doodles/balloon.svg" width="220" height="300" alt="" loading="lazy">
         <div data-reveal>
             <h2>Big views, <em>smaller budgets</em></h2>
@@ -499,7 +500,7 @@
 
     <!-- ========== Cinematic CTA: the photo opens up from inside the word ========== -->
     <section class="cinema">
-        <div class="cinema__stage">
+        <div data-float="balloon" data-path=".04 .2" class="cinema__stage">
             <picture>
                 <source media="(max-width: 600px)" srcset="assets/images/cta-alps-m.webp">
                 <img src="assets/images/cta-alps.webp" width="2200" height="1467" alt="Alpine peaks above a sea of clouds at sunrise" loading="lazy">
@@ -621,7 +622,7 @@
         </div>
     </section>
 
-    <!-- ========== Journal: PLACEHOLDER ARTICLES, add real links and dates ========== -->
+    <!-- ========== Journal: four of the articles in posts.js, keep titles in step ========== -->
     <section class="journal wrap" id="journal">
         <div class="journal__grid">
             <div class="journal__main">
@@ -629,24 +630,25 @@
                     <p class="journal__label">From the journal</p>
                     <h2>New places and <em>honest travel notes</em></h2>
                     <p class="lead">Practical notes on where to go, when to go and what to skip.</p>
+                    <a class="link journal__all" href="blog.html">All articles</a>
                 </div>
                 <article class="story story--lead" data-reveal>
                     <div class="frame"><img src="assets/images/jour-alps.webp" width="1300" height="867" alt="Lauterbrunnen village below a waterfall" loading="lazy"></div>
-                    <div><p class="story__meta">Guides</p><h3><a href="#enquiry">A slow week in the Swiss valleys</a></h3><p class="story__text">Where to stay, which trains to take and why you should skip one famous peak.</p><span class="story__more" aria-hidden="true">Ask us about this <svg width="20" height="14"><path d="M1 7h18m-6-6 6 6-6 6"/></svg></span></div>
+                    <div><p class="story__meta">Guides</p><h3><a href="blog-post.html?post=swiss-valleys">A slow week in the Swiss valleys</a></h3><p class="story__text">Where to stay, which trains to take and why you should skip one famous peak.</p><span class="story__more" aria-hidden="true">Read article <svg width="20" height="14"><path d="M1 7h18m-6-6 6 6-6 6"/></svg></span></div>
                 </article>
             </div>
             <div class="journal__list">
                 <article class="story" data-reveal>
                     <div class="frame"><img src="assets/images/jour-aurora.webp" width="600" height="400" alt="Green and purple northern lights over snow" loading="lazy"></div>
-                    <div><p class="story__meta">Seasons</p><h3><a href="#enquiry">When to go for the northern lights</a></h3><p class="story__text">Which months give you dark skies, and how many nights to allow.</p><span class="story__more" aria-hidden="true">Ask us about this <svg width="20" height="14"><path d="M1 7h18m-6-6 6 6-6 6"/></svg></span></div>
+                    <div><p class="story__meta">Seasons</p><h3><a href="blog-post.html?post=northern-lights">When to go for the northern lights</a></h3><p class="story__text">Which months give you dark skies, and how many nights to allow.</p><span class="story__more" aria-hidden="true">Read article <svg width="20" height="14"><path d="M1 7h18m-6-6 6 6-6 6"/></svg></span></div>
                 </article>
                 <article class="story" data-reveal>
                     <div class="frame"><img src="assets/images/jour-dubai.webp" width="600" height="400" alt="Dubai towers in a warm haze" loading="lazy"></div>
-                    <div><p class="story__meta">City breaks</p><h3><a href="#enquiry">Dubai in four days, with children</a></h3><p class="story__text">A gentle plan with early starts, cool afternoons and time to rest.</p><span class="story__more" aria-hidden="true">Ask us about this <svg width="20" height="14"><path d="M1 7h18m-6-6 6 6-6 6"/></svg></span></div>
+                    <div><p class="story__meta">City breaks</p><h3><a href="blog-post.html?post=dubai-with-children">Dubai in four days, with children</a></h3><p class="story__text">A gentle plan with early starts, cool afternoons and time to rest.</p><span class="story__more" aria-hidden="true">Read article <svg width="20" height="14"><path d="M1 7h18m-6-6 6 6-6 6"/></svg></span></div>
                 </article>
                 <article class="story" data-reveal>
                     <div class="frame"><img src="assets/images/jour-taj.webp" width="600" height="400" alt="The Taj Mahal and its reflecting pool" loading="lazy"></div>
-                    <div><p class="story__meta">India</p><h3><a href="#enquiry">Seeing the Taj without the crowds</a></h3><p class="story__text">When to arrive, where to stand and what else to see in Agra.</p><span class="story__more" aria-hidden="true">Ask us about this <svg width="20" height="14"><path d="M1 7h18m-6-6 6 6-6 6"/></svg></span></div>
+                    <div><p class="story__meta">India</p><h3><a href="blog-post.html?post=taj-without-crowds">Seeing the Taj without the crowds</a></h3><p class="story__text">When to arrive, where to stand and what else to see in Agra.</p><span class="story__more" aria-hidden="true">Read article <svg width="20" height="14"><path d="M1 7h18m-6-6 6 6-6 6"/></svg></span></div>
                 </article>
             </div>
         </div>
@@ -725,7 +727,7 @@
         </div>
         <nav aria-label="Footer">
             <h2>Explore</h2>
-            <a href="#destinations">Destinations</a><a href="#experiences">Experiences</a><a href="#packages">Packages</a><a href="#journal">Journal</a><a href="https://wanderlusttrail.co.in/about-us/">About us</a><a href="https://wanderlusttrail.co.in/customer-feedback/">Reviews</a>
+            <a href="#destinations">Destinations</a><a href="#experiences">Experiences</a><a href="#packages">Packages</a><a href="blog.html">Journal</a><a href="https://wanderlusttrail.co.in/about-us/">About us</a><a href="https://wanderlusttrail.co.in/customer-feedback/">Reviews</a>
         </nav>
         <nav aria-label="Regions">
             <h2>Regions</h2>
